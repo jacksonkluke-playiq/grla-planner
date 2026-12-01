@@ -1,570 +1,520 @@
 <title>PlayIQ Coach Notes</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: single reading column; commentary in the margin voice, post copy in bordered slabs */
+/* Layout: reading column. Commentary in sans, post drafts in serif slabs so the two voices never blur. */
 :root{
   color-scheme:light;
-  --paper:#f7f6f3; --surface:#fffefc; --slab:#f1f0ec;
-  --ink:#15171a; --ink-2:#4f545b; --ink-3:#80858c;
-  --rule:#e1e0d9; --rule-2:#cbcac2;
-  --accent:#C0417C; --accent-soft:#fbeef4;
-  --cyan:#1B8DB3; --warn:#9A5B14;
-  --shadow:0 1px 2px rgba(11,11,11,.05),0 10px 28px -14px rgba(11,11,11,.14);
+  --paper:#FBF9F6; --surface:#FFFFFF; --surface-2:#F2EEE9;
+  --ink:#211F1D; --ink-2:#585149; --ink-3:#8A8178;
+  --line:#E4DDD3; --line-2:#D3C9BC;
+  --accent:#7B2233; --accent-soft:#F3E5E7; --accent-line:#E0C3C8; --accent-ink:#611A28;
+  --good:#3C6A4C; --good-soft:#E6EFE7; --warn:#8E6318; --warn-soft:#F5EBD9;
+  --shadow:0 1px 2px rgba(33,31,29,.04), 0 6px 18px rgba(33,31,29,.05);
+  --sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   color-scheme:dark;
-  --paper:#0e1013; --surface:#17191c; --slab:#1e2125;
-  --ink:#f2f2f0; --ink-2:#b4b8be; --ink-3:#868a90;
-  --rule:#2b2e33; --rule-2:#3b3f45;
-  --accent:#E95B9E; --accent-soft:#2a1522;
-  --cyan:#29BAE5; --warn:#D79A43;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.6);
+  --paper:#151413; --surface:#1D1B19; --surface-2:#262320;
+  --ink:#EDE7E0; --ink-2:#ADA49A; --ink-3:#827A71;
+  --line:#332F2B; --line-2:#443E38;
+  --accent:#CE6076; --accent-soft:#332024; --accent-line:#4C2E35; --accent-ink:#E9A5B1;
+  --good:#82B08F; --good-soft:#1E2A21; --warn:#D3A45E; --warn-soft:#2C2418;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.22);
 }}
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --paper:#0e1013; --surface:#17191c; --slab:#1e2125;
-  --ink:#f2f2f0; --ink-2:#b4b8be; --ink-3:#868a90;
-  --rule:#2b2e33; --rule-2:#3b3f45;
-  --accent:#E95B9E; --accent-soft:#2a1522;
-  --cyan:#29BAE5; --warn:#D79A43;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.6);
+  --paper:#151413; --surface:#1D1B19; --surface-2:#262320;
+  --ink:#EDE7E0; --ink-2:#ADA49A; --ink-3:#827A71;
+  --line:#332F2B; --line-2:#443E38;
+  --accent:#CE6076; --accent-soft:#332024; --accent-line:#4C2E35; --accent-ink:#E9A5B1;
+  --good:#82B08F; --good-soft:#1E2A21; --warn:#D3A45E; --warn-soft:#2C2418;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.22);
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);
-  font-family:"Source Sans 3",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.62;
-  -webkit-font-smoothing:antialiased}
-.page{max-width:780px;margin:0 auto;padding-block:0 72px;
+  font-family:var(--sans);font-size:16px;line-height:1.58;-webkit-font-smoothing:antialiased}
+.page{max-width:760px;margin:0 auto;padding-block:0 72px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1,h2,h3,h4{font-family:Archivo,system-ui,sans-serif;margin:0;letter-spacing:-.022em;text-wrap:balance}
-h1{font-size:clamp(2rem,5.2vw,3rem);font-weight:800;line-height:1.03;letter-spacing:-.035em}
-h2{font-size:clamp(1.3rem,2.8vw,1.7rem);font-weight:700;line-height:1.16}
-h3{font-size:1.06rem;font-weight:700}
-h4{font-size:.9rem;font-weight:600;letter-spacing:.02em}
-p{margin:0 0 15px}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.08}
+h2{font-size:clamp(1.3rem,2.8vw,1.65rem);line-height:1.2}
+h3{font-size:1.08rem;line-height:1.3}
+p{margin:0 0 14px}
 strong{font-weight:600}
-.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
-.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--accent);display:block;margin-bottom:13px}
+a{color:var(--accent)}
+.label{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent);display:block;margin-bottom:12px}
+.mono{font-family:var(--mono)}
 
-header{padding:54px 0 30px;border-bottom:2px solid var(--ink)}
-.sub{font-size:1.09rem;color:var(--ink-2);margin-top:16px;max-width:60ch}
-.meta{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.04em;
-  color:var(--ink-3);margin-top:20px;display:flex;flex-wrap:wrap;gap:6px 16px}
+header{padding:52px 0 28px;border-bottom:2px solid var(--ink)}
+.sub{font-size:1.06rem;color:var(--ink-2);margin-top:14px;max-width:60ch}
+.meta{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--ink-3);
+  margin-top:18px;display:flex;flex-wrap:wrap;gap:6px 16px}
 
-section{padding:36px 0;border-bottom:1px solid var(--rule)}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
 section:last-of-type{border-bottom:0}
-.num{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.13em;
-  color:var(--ink-3);display:block;margin-bottom:8px}
-.lead{font-size:1.06rem;color:var(--ink);font-weight:600;margin-bottom:16px;max-width:58ch}
+.num{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--ink-3);
+  display:block;margin-bottom:8px}
+.lead{font-size:1.04rem;color:var(--ink);font-weight:500;margin-bottom:15px;max-width:58ch}
 
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;
-  background:var(--rule);border:1px solid var(--rule);border-radius:5px;overflow:hidden;margin:22px 0}
-.figs .f{background:var(--surface);padding:14px 15px;min-width:0}
-.figs .k{font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.1em;
-  text-transform:uppercase;color:var(--ink-3);display:block}
-.figs .v{font-family:Archivo,sans-serif;font-size:1.6rem;font-weight:800;line-height:1.1;
-  letter-spacing:-.03em;display:block;margin:3px 0 2px}
-.figs .n{font-size:.79rem;color:var(--ink-2);line-height:1.38;display:block}
-
-.box{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--accent);
-  border-radius:5px;padding:16px 18px;margin:20px 0;box-shadow:var(--shadow)}
+.box{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:10px;padding:15px 17px;margin:18px 0;box-shadow:var(--shadow)}
 .box p:last-child{margin-bottom:0}
-.box .h{font-family:Archivo,sans-serif;font-weight:700;font-size:.95rem;margin-bottom:6px}
-.box.cy{border-left-color:var(--cyan)}
+.box .h{font-family:var(--serif);font-weight:600;font-size:1rem;margin-bottom:5px}
+.box.gd{border-left-color:var(--good)}
 .box.wn{border-left-color:var(--warn)}
 
-ol.flow{counter-reset:f;list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:16px}
-ol.flow li{counter-increment:f;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start}
-ol.flow li::before{content:counter(f,decimal-leading-zero);font-family:"IBM Plex Mono",monospace;
-  font-size:.72rem;color:var(--accent);padding-top:5px}
+.voice{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1px;
+  background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:18px 0}
+.v{background:var(--surface);padding:14px 16px;min-width:0}
+.v b{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);display:block;margin-bottom:5px}
+.v p{margin:0;font-size:.94rem;color:var(--ink-2)}
+.v q{font-family:var(--serif);font-style:italic;color:var(--ink);quotes:"\201C" "\201D"}
+
+ol.flow{counter-reset:f;list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px}
+ol.flow li{counter-increment:f;display:grid;grid-template-columns:26px 1fr;gap:11px;align-items:start}
+ol.flow li::before{content:counter(f);font-family:var(--mono);font-size:11px;color:var(--accent);padding-top:5px}
 ol.flow h3,ol.flow p{grid-column:2}
 ol.flow p{font-size:.95rem;color:var(--ink-2);margin:0}
 
-ul.clean{margin:0;padding-left:1.15rem;display:flex;flex-direction:column;gap:9px}
-ul.clean li{font-size:.97rem}
+ul.clean{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:8px}
+ul.clean li{font-size:.96rem}
 
 /* post cards */
-.post{border:1px solid var(--rule-2);border-radius:6px;background:var(--surface);
-  margin:0 0 22px;overflow:hidden;box-shadow:var(--shadow)}
-.post-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;justify-content:space-between;
-  padding:14px 17px;border-bottom:1px solid var(--rule);background:var(--slab)}
-.post-head .t{display:flex;flex-direction:column;gap:3px;min-width:0}
-.post-head .ix{font-family:"IBM Plex Mono",monospace;font-size:.65rem;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--accent)}
-.post-head h3{font-size:1.02rem;line-height:1.2}
-.post-head .src{font-family:"IBM Plex Mono",monospace;font-size:.66rem;color:var(--ink-3);
-  letter-spacing:.03em;white-space:nowrap}
-.copybtn{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.08em;
-  text-transform:uppercase;padding:7px 12px;border:1px solid var(--rule-2);border-radius:4px;
-  background:var(--surface);color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.post{border:1px solid var(--line-2);border-radius:11px;background:var(--surface);
+  margin:0 0 20px;overflow:hidden;box-shadow:var(--shadow)}
+.ph{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline;justify-content:space-between;
+  padding:13px 16px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.ph .t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ph .ix{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--accent)}
+.ph h3{font-size:1.02rem}
+.copybtn{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+  padding:7px 12px;border:1px solid var(--line-2);border-radius:7px;background:var(--surface);
+  color:var(--ink-2);cursor:pointer;white-space:nowrap;min-height:34px}
 .copybtn:hover{border-color:var(--accent);color:var(--accent)}
 .copybtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.copybtn.done{border-color:var(--cyan);color:var(--cyan)}
-pre.copy{margin:0;padding:17px;font-family:"Source Sans 3",system-ui,sans-serif;font-size:.98rem;
-  line-height:1.6;white-space:pre-wrap;overflow-wrap:break-word;color:var(--ink);min-width:0}
-.post-foot{padding:11px 17px;border-top:1px solid var(--rule);background:var(--slab);
-  font-size:.87rem;color:var(--ink-2)}
-.post-foot b{font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;
-  text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:3px}
+.copybtn.done{border-color:var(--good);color:var(--good)}
+pre.copy{margin:0;padding:17px;font-family:var(--serif);font-size:1.06rem;line-height:1.52;
+  white-space:pre-wrap;overflow-wrap:break-word;color:var(--ink);min-width:0}
+.pf{padding:11px 16px;border-top:1px solid var(--line);background:var(--surface-2);
+  font-size:.88rem;color:var(--ink-2);display:flex;flex-direction:column;gap:3px}
+.pf b{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3)}
 
-.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;
-  border:1px solid var(--rule);border-radius:5px;background:var(--surface)}
-table{border-collapse:collapse;width:100%;min-width:34rem;font-size:.88rem}
-th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--rule);vertical-align:top}
-th{font-family:"IBM Plex Mono",monospace;font-size:.63rem;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--ink-3);font-weight:500;white-space:nowrap}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0;
+  border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:32rem;font-size:.88rem}
+th,td{text-align:left;padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:500;white-space:nowrap;background:var(--surface-2)}
 tr:last-child td{border-bottom:none}
-td.wk{font-family:"IBM Plex Mono",monospace;white-space:nowrap;color:var(--ink-3);font-size:.82rem}
+td.n{font-family:var(--mono);color:var(--ink-3);white-space:nowrap;font-size:.82rem}
 
-.bank{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.3rem;margin-top:4px}
-.bankset{min-width:0;display:flex;flex-direction:column;gap:7px}
-.bankset h4{color:var(--accent);font-family:"IBM Plex Mono",monospace;font-size:.68rem;
-  letter-spacing:.12em;text-transform:uppercase}
-.bankset ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:6px;font-size:.93rem}
-.bankset li{color:var(--ink-2)}
-.bankset li b{color:var(--ink);font-weight:600}
+.bank{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.2rem;margin-top:2px}
+.bs{min-width:0;display:flex;flex-direction:column;gap:7px}
+.bs h3{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.bs ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.bs li{font-family:var(--serif);font-size:1rem;color:var(--ink);line-height:1.35;
+  padding-left:11px;border-left:2px solid var(--line-2)}
+.bs li span{display:block;font-family:var(--sans);font-size:.83rem;color:var(--ink-3);margin-top:2px}
 
-footer{padding-top:28px;color:var(--ink-3);font-size:.82rem}
-a{color:var(--accent)}
+footer{padding-top:26px;color:var(--ink-3);font-size:.84rem}
 @media (max-width:620px){
-  body{font-size:16px}
   .page{padding-block:0 52px}
-  pre.copy{font-size:.95rem;padding:15px}
-  .post-head{padding:12px 14px}
-  .post-foot{padding:10px 14px}
+  pre.copy{font-size:1.02rem;padding:15px}
+  .ph{padding:12px 14px}
+  .pf{padding:10px 14px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
 <div class="page">
 <header>
-  <span class="eyebrow">PlayIQ &middot; text posts for a coach audience</span>
+  <span class="label">Fat Chats, written down</span>
   <h1>Coach notes</h1>
-  <p class="sub">Eight conversational posts built from DASH and the planner. The ideas carry the
-  series and the tools come up because the ideas needed them. Written to be pasted straight out
-  and posted.</p>
+  <p class="sub">Ten posts in your own voice, pulled out of Coaching Brain and the Fat Chats
+  transcripts. Each one throws out something you are actually chewing on, admits you have not
+  solved it, and asks other coaches what they do. The products get a mention at the end, not a pitch.</p>
   <div class="meta">
-    <span>8 drafts, copy-ready</span><span>1 a week</span>
-    <span>sourced from 6 of your artifacts</span><span>drafted 1 Dec 2026</span>
+    <span>10 drafts, copy-ready</span><span>sourced from your notes and transcripts</span>
+    <span>1 Dec 2026</span>
   </div>
 </header>
 
 <section>
-  <span class="num">Why this works</span>
-  <h2>The coach audience is already following you</h2>
-  <p class="lead">Three numbers from your own Instagram Insights make the case better than any
-  content theory.</p>
-  <div class="figs">
-    <div class="f"><span class="k">Followers aged 25&ndash;54</span><span class="v">75%</span>
-      <span class="n">Of 7,716. Pathway-age players are ~4%</span></div>
-    <div class="f"><span class="k">Coaching post save rate</span><span class="v" style="color:var(--cyan)">1.98%</span>
-      <span class="n">4&times; everything else. All 8 best-saved posts</span></div>
-    <div class="f"><span class="k">Coaching post median reach</span><span class="v" style="color:var(--warn)">5,307</span>
-      <span class="n">Lowest of any theme. It doesn't travel</span></div>
+  <span class="num">The voice</span>
+  <h2>What makes it sound like you</h2>
+  <p class="lead">Taken off the transcripts, so you can write the next twenty yourself without
+  them drifting into marketing.</p>
+  <div class="voice">
+    <div class="v"><b>You disclaim, constantly</b><p><q>I am in no way an expert.</q>
+      <q>Don't take them for gospel.</q> <q>I could be wrong, I'd love someone to challenge me on this.</q>
+      It is the opposite of thought leadership and it is why coaches will talk back.</p></div>
+    <div class="v"><b>You think in tensions, not answers</b><p>Chaos against instruction. Performing now
+      against developing long term. You name both sides and sit in the middle rather than resolving it.</p></div>
+    <div class="v"><b>You tell on yourself</b><p><q>It feels like you're the worst coach in the world.</q>
+      <q>Oh my goodness.</q> The drill got torn to shreds. The session you'd rather forget.</p></div>
+    <div class="v"><b>The constraint is always stated</b><p>Six games for a state championship. Four days
+      in a row. Five games of school footy, seven with finals. It is what makes the dilemma real.</p></div>
+    <div class="v"><b>You end on a question you mean</b><p><q>Are you building performers or decision
+      makers?</q> <q>Are you stepping in because they need clarity, or because you're uncomfortable
+      with the struggle?</q></p></div>
+    <div class="v"><b>The language is loose and spoken</b><p>Give it a crack. So I guess. Sort of.
+      Don't get me wrong. Lego blocks, Transformers, Power Rangers, if you know you know. Keep it.</p></div>
   </div>
-  <p>Your own plan already wrote the conclusion down: <em>"There is a coach audience here that no
-  product currently serves. Men aged 25 to 54 who follow a rugby league analytics account are
-  mostly coaches."</em></p>
-  <p>The reach data says coaching content is a bad bet. The save data says the opposite, and saves
-  are the right metric here, because an audience you are trying to build is measured by who keeps
-  you rather than by who scrolls past. Reels optimise for the first three seconds. Text optimises
-  for the person who reads to the end and sends it to another coach.</p>
   <div class="box">
-    <div class="h">So these posts are not trying to go big</div>
-    <p>A spotlight reel reaching 159,000 and a text post reaching 900 can both be working, as long
-    as you know which job each one is doing. The reels buy reach. These buy the coach who screenshots
-    something and puts it in a group chat. Judge them on saves, shares, comments and replies, not
-    on reach.</p>
+    <div class="h">One thing to protect</div>
+    <p>These read as a coach thinking out loud, which only works while it is true. The moment a post
+    has a tidy answer and a call to action it becomes an ad, and the audience that was going to reply
+    stops replying. If you have actually solved something, that is a different post.</p>
   </div>
 </section>
 
 <section>
-  <span class="num">The pattern</span>
-  <h2>Idea first, tool second, never the other way round</h2>
-  <p class="lead">Every post runs the same three beats, and the third one is optional.</p>
+  <span class="num">The shape</span>
+  <h2>Five beats, about 150 words</h2>
   <ol class="flow">
-    <li><h3>A thing you found that contradicts what coaches get told</h3>
-      <p>Not a tip. A finding, with the number attached and the grade named. The contradiction is
-      what earns the read.</p></li>
-    <li><h3>What it changed about how you coach</h3>
-      <p>This is the part that makes it a coaching post rather than an analytics post. If a finding
-      doesn't change a Tuesday night, say so plainly.</p></li>
-    <li><h3>The tool that exists because of it</h3>
-      <p>Mentioned, not pitched, and only in posts where it's genuinely the consequence. Six of the
-      eight drafts below don't sell anything at all.</p></li>
+    <li><h3>The thing you are chewing on</h3><p>Stated flat, in one or two lines. No setup, no hook
+      writing.</p></li>
+    <li><h3>Why it is hard, with your real constraint</h3><p>Six games. Twice a week. Thirty kids and
+      no support staff.</p></li>
+    <li><h3>A story or a specific example</h3><p>Preferably one where you come off second best. The
+      short side drill is the model.</p></li>
+    <li><h3>Where you have landed, loosely held</h3><p>What you are trying at the moment, flagged as
+      a try rather than a method.</p></li>
+    <li><h3>A real question, then the link if there is one</h3><p>The question is the post's job. The
+      link is a PS, and six of the ten below do not have one.</p></li>
   </ol>
-  <p>That ordering is the whole strategy. Six posts of real findings earn the right to one post
-  about what you built. Lead with the products and the coach audience reads it as advertising,
-  which is the one thing their feed already has plenty of.</p>
-  <div class="box cy">
-    <div class="h">What makes them linked</div>
-    <p>They chain by reference rather than by numbering. Post 2 opens
-    <em>"following on from the tackle one"</em>. Post 3 is the payoff of post 1's method. Post 8 names
-    the lot. No "part 4 of 8" framing, which caps the audience at people who saw part one. Each post
-    stands alone and rewards anyone who went back.</p>
+</section>
+
+<section>
+  <span class="num">The posts</span>
+  <h2>Ten drafts</h2>
+  <p class="lead">Loosest first. These are deliberately not polished, because polished is the thing
+  that kills the replies.</p>
+
+  <div class="post">
+    <div class="ph"><div class="t"><span class="ix">01 &middot; from Fat Chats 1</span>
+      <h3>When do you step in?</h3></div>
+      <button class="copybtn" type="button">Copy</button></div>
+    <pre class="copy">Been battling with this one all season.
+
+Studies say let them problem solve. The obstacle is the way and all that. But you also need explicit instruction at some point.
+
+So when do you teach, and when do you let them struggle?
+
+Here is my actual problem. Six games. That is it. Six games of rugby league for a state championship. I can take the easy road and tell them run this shape at this point against this player, stand here. And it would probably work.
+
+But they are not learning anything.
+
+There is a line in Range that has been in my head for months. Struggling to retrieve information primes the brain for subsequent learning, even when retrieval is unsuccessful. Even when they get it wrong. The trying is the thing.
+
+Problem is, when you are standing there watching a drill get torn to shreds, it feels like you are the worst coach in the world.
+
+So the question I keep asking myself, and I reckon it is the useful one. When I step in, am I stepping in because they need clarity, or because I am uncomfortable with the struggle?
+
+Genuinely do not have this sorted. Keen to hear how other people handle it, especially anyone coaching short campaigns.</pre>
+    <div class="pf"><b>No link</b>Opens the whole thing. It is the Fat Chats episode one question and
+    the best one you have.</div>
+  </div>
+
+  <div class="post">
+    <div class="ph"><div class="t"><span class="ix">02 &middot; from Fat Chats 1</span>
+      <h3>If the drill looks good it is probably a bad drill</h3></div>
+      <button class="copybtn" type="button">Copy</button></div>
+    <pre class="copy">Changed my mind on something this year.
+
+If a drill looks really good, it is probably not a good drill.
+
+It makes me look good. Feels good. Everyone is executing, the shape is clean, the parents on the fence think we know what we are doing.
+
+But here is the line that has been nagging me. If you are doing too well when you test yourself, wait longer before practising the same material again, so the test is harder when you do.
+
+So if they are nailing it every time, it is too predictable. Too controlled. Not enough like the game.
+
+Which means my job is to break it. Add a defender. Take a cue away. Remove the cones. Put time pressure on.
+
+Training is the one place they are allowed to stuff up. If I am not creating chances for them to get it wrong, I do not think I am doing my job.
+
+Still working out how far to push before it stops being learning and just becomes a mess. I have definitely gone too far and had a session I would rather forget.
+
+What is your test for whether a drill has gone too easy?</pre>
+    <div class="pf"><b>Link</b>The drill library, as a PS: "a few hundred of these written up if you
+    want somewhere to start."</div>
+  </div>
+
+  <div class="post">
+    <div class="ph"><div class="t"><span class="ix">03 &middot; from Fat Chats 1</span>
+      <h3>They told me the answer and then did nothing</h3></div>
+      <button class="copybtn" type="button">Copy</button></div>
+    <pre class="copy">Had a moment at training that I am still thinking about.
+
+Running a short side drill. They are standing way too deep. Wrong habit. On a short side you want to be flat and fast and beat the markers.
+
+Old me steps in and says stand here.
+
+New me goes, does anyone notice anything we could improve, and throws it to the group.
+
+Few wrong answers. Then someone says depth. I go, tell me about depth. Do we need to be deeper or flatter? They work it out between them. We need to be flat, because on a short side you have to be fast and beat the markers.
+
+Perfect. They told me. I did not tell them.
+
+Then we ran it again and they went straight back to standing deep. Did not change a thing.
+
+Oh my goodness.
+
+So what do I do with that? They clearly know it. Knowing it and doing it are completely different things, and I am not convinced questioning alone bridges that gap.
+
+Anyone got a way of closing the distance between they can say it and they can do it?</pre>
+    <div class="pf"><b>No link</b>The most human post in the set. Costs you nothing and buys the most
+    goodwill.</div>
+  </div>
+
+  <div class="post">
+    <div class="ph"><div class="t"><span class="ix">04 &middot; from Fat Chats 1</span>
+      <h3>Coaching from behind the posts</h3></div>
+      <button class="copybtn" type="button">Copy</button></div>
+    <pre class="copy">Genuine question, and I do not have an answer.
+
+If I am standing behind the posts during a game telling them what to look for, is that good coaching, or am I hurting their long term development?
+
+Because they get used to it. Someone behind them, giving them the picture.
+
+What happens at 19 when nobody is there?
+
+But then. You play sport to win. And as a grown adult I can see things a 15 year old cannot see yet. So is it wrong to say it out loud?
+
+I go back and forth on this constantly. Even the softer version, where I ask questions instead of giving answers. Is a game actually the right moment for questions? Or is that the one time they deserve a straight answer?
+
+What do you do? And has anyone genuinely changed their approach on this, rather than just thinking about it like I am?</pre>
+    <div class="pf"><b>No link</b>You asked for discussion on exactly this in the transcript. Post it
+    as the question it already is.</div>
+  </div>
+
+  <div class="post">
+    <div class="ph"><div class="t"><span class="ix">05 &middot; from Fat Chats 2</span>
+      <h3>Who taught you how to train?</h3></div>
+      <button class="copybtn" type="button">Copy</button></div>
+    <pre class="copy">Cannot stop thinking about this one.
+
+Who taught you how to train?
+
+Not what to do at training. How to train. How to take feedback and actually apply it. How to review yourself, refine something, get better at getting better.
+
+I cannot remember anyone teaching me that. Maybe I missed that session.
+
+And I am a teacher. I am not sure I explicitly teach it either. You sort of assume it.
+
+I reckon we ask a lot of kids there. We assume they should know. And where is the chart that says at this age you should know this? Does not exist, and every kid is different anyway.
+
+So I am trying to stop assuming and start clarifying.
+
+The other one I keep coming back to is teacher stuff. I do, we do, you do. In footy we often go I do, then straight to you do. We skip the we do. The bit where we do it together.
+
+Do not get me wrong, I love throwing players in the deep end. But if that is the plan, do not start them in the shallow and then act surprised. Teach them how to swim first.
+
+Does anyone actually teach learning as a skill in their program? Happy to steal it if you do.</pre>
+    <div class="pf"><b>No link</b>Your most transferable idea and it is not even about footy, which is
+    why it will travel furthest.</div>
+  </div>
+
+  <div class="post">
+    <div class="ph"><div class="t"><span class="ix">06 &middot; from Coaching Brain</span>
+      <h3>They do not watch enough footy</h3></div>
+      <button class="copybtn" type="button">Copy</button></div>
+    <pre class="copy">A theory I am fairly convinced of and cannot prove.
+
+Players who grew up watching footy carry a library of pictures in their head. They have seen the situation before, even if they have never been in it themselves.
+
+The kids who do not watch are missing years of that. And I reckon we coach as if they have it.
+
+We say things like hold your depth, or play what is in front of you. Some of them have thousands of reference pictures for that. Some of them have none.
+
+Which has got me thinking video might be the best teacher we have got. Not video of them. Video of the game being played properly.
+
+Still working out the delivery. Short position specific playlists is where I have landed. If you are a fullback you get ten clips of NRLW fullbacks doing the job, not a forty minute full game nobody watches.
+
+Am I overrating this? And if you are doing video well with juniors, how are you actually getting them to watch it? That is the part I keep losing.</pre>
+    <div class="pf"><b>Link</b>Film Room. Mention it as what you built to solve your own delivery
+    problem, not as a product.</div>
+  </div>
+
+  <div class="post">
+    <div class="ph"><div class="t"><span class="ix">07 &middot; from Coaching Brain</span>
+      <h3>High care, not high performance</h3></div>
+      <button class="copybtn" type="button">Copy</button></div>
+    <pre class="copy">Wrote this down months ago and keep coming back to it.
+
+High care, not high performance.
+
+Everything in our environment gets labelled high performance. I do not hate it. But when I look at what actually shows up on the field, in scramble, in the effort at the back end of a set, in who speaks up when standards slip, that is not performance. That is care.
+
+Care between players is the thing. And I do not think you can drill it.
+
+What I can see is where it shows up. So that is roughly what I am watching now. Who is working for someone else when there is nothing in it for them.
+
+Have not worked out how you build it on purpose though. Camps help. Doing something hard together helps. Past that I am guessing.
+
+How do you build genuine connection in a squad that only sees each other twice a week?</pre>
+    <div class="pf"><b>No link</b>Short, quotable, and the line itself is the hook. This is the one
+    that gets screenshotted.</div>
+  </div>
+
+  <div class="post">
+    <div class="ph"><div class="t"><span class="ix">08 &middot; from Coaching Brain</span>
+      <h3>How often do you actually compete?</h3></div>
+      <button class="copybtn" type="button">Copy</button></div>
+    <pre class="copy">How often do you actually compete at training?
+
+Not drills with a bit of energy in them. Compete. Something on the line, a winner and a loser, a consequence.
+
+I counted mine and it was less than I thought.
+
+My theory is that training intent and emotional adaptability lift when something is at stake. Also that losing at training is where they learn to handle losing, and we protect them from it constantly.
+
+So I am running it as an experiment. Three competitive moments every field session. One in the warm up, one in a skill block, one at the end. Each with a stated prize or consequence.
+
+Three weeks. What I am watching for is energy, how loud they are, skill execution under pressure, how they handle losing, and whether any of it shows up in the first twenty minutes on the weekend.
+
+What I have not worked out is where the line sits. Too much competition and I reckon skill quality drops and the same four kids win everything.
+
+Has anyone run something like this? Where is your line?</pre>
+    <div class="pf"><b>Link</b>Small sided games out of the planner. "These are the ones I use for the
+    competitive blocks."</div>
+  </div>
+
+  <div class="post">
+    <div class="ph"><div class="t"><span class="ix">09 &middot; from Coaching Brain</span>
+      <h3>Game plan, or teaching them to play?</h3></div>
+      <button class="copybtn" type="button">Copy</button></div>
+    <pre class="copy">This is the question sitting underneath most of my coaching decisions.
+
+Are we teaching a systemised game plan, or teaching players how to play?
+
+Structure is not the enemy. You need something to depart from. A brand new group needs rules before they can have understanding, because there has to be a starting point.
+
+But the plan breaks. It always breaks. A bad play the ball, a scramble, a defensive line doing something you did not prepare for. And the players who only know the call have nothing left. The ones who understand the problem keep solving it.
+
+So what I am chasing is players who name what they saw before they name what they did. Who change the call when the picture changes. Who can tell me why a play works, not just where to stand in it.
+
+It is slower. It looks worse for longer. And in a six game season that is a real cost, not a theoretical one.
+
+Where do you sit on this? And has anyone found the balance inside a short campaign, because that is where I keep coming unstuck.</pre>
+    <div class="pf"><b>Link</b>Position Blueprint or the position guides, as "this is my attempt at
+    writing down the problem each position is solving."</div>
+  </div>
+
+  <div class="post">
+    <div class="ph"><div class="t"><span class="ix">10 &middot; from Fat Chats 2</span>
+      <h3>Lego blocks</h3></div>
+      <button class="copybtn" type="button">Copy</button></div>
+    <pre class="copy">How I have been building this season, for whatever it is worth.
+
+Lego blocks.
+
+I have got about five little projects running tactically. Building a bit over here, a bit over there. None of them look like much on their own, and if you watched one session you would probably wonder what we were doing.
+
+The whole idea is that come game time I can click them together. Like Transformers. Or Power Rangers. My blue skill, my red skill, my green skill, and then they come together and you get the big one.
+
+If you know, you know.
+
+The point is that it is on purpose. Micro skills, assembled into the macro skill.
+
+And I do not always do it. Nobody always does it. Most of the time we just go right, you should know this by now, you should know that, and we never stop to check whether the small pieces actually add up to the thing we want.
+
+So the reflection I keep making myself do. Am I giving them all the pieces of the puzzle, or just one piece really well?
+
+What are your five blocks this season?</pre>
+    <div class="pf"><b>Link</b>The session planner, as where the five blocks live across a season.</div>
   </div>
 </section>
 
 <section>
-  <span class="num">Where they go</span>
-  <h2>Three surfaces, one piece of writing</h2>
-  <ul class="clean">
-    <li><strong>Facebook and LinkedIn carry the text.</strong> This is where adult rugby league
-    coaches actually read paragraphs. Coaching groups, school sport networks, your own profile.
-    Paste the draft as written.</li>
-    <li><strong>Instagram takes the repackage.</strong> Your carousels are the follow engine, not
-    your reels &mdash; the Lisa Fiaola Team of the Year carousel brought 99 follows at 0.52%. Each
-    post below splits cleanly into carousel slides: the finding on slide one, each number on its own
-    slide, the coaching instruction last.</li>
-    <li><strong>Capture to something you own.</strong> The save-rate finding says this audience
-    keeps your coaching work. A list is the version of saving that you can reach again. One line at
-    the end of every third post is enough.</li>
-  </ul>
-  <div class="box wn">
-    <div class="h">Keep your existing guardrails</div>
-    <p>Your Instagram plan's ethics line applies here unchanged: no selection guarantees, no
-    predictions about an individual, cohort numbers only, lead with the method. Nothing in these
-    eight drafts names a junior player, which is deliberate.</p>
-  </div>
-</section>
-
-<section>
-  <span class="num">The drafts</span>
-  <h2>Eight posts</h2>
-  <p class="lead">In running order. One a week &mdash; these are dense enough that stacking them
-  wastes them.</p>
-
-  <div class="post">
-    <div class="post-head">
-      <div class="t"><span class="ix">Post 01 &middot; idea</span><h3>The tackle count is lying to you</h3></div>
-      <div style="display:flex;gap:10px;align-items:center">
-        <span class="src">The Possession Mirage</span>
-        <button class="copybtn" type="button">Copy</button>
-      </div>
-    </div>
-    <pre class="copy">Something that has annoyed me for years, and I finally have the numbers for it.
-
-If you line tackle counts up against the final margin in junior footy, making more tackles than the opposition looks like losing. At U17 the correlation is -0.61. Strongly negative.
-
-Coaches read that as: we are tackling too much, we need more ball.
-
-It is backwards. The reason you made more tackles is that you did not have the ball. The tackle count is not causing the loss. It is a symptom of the possession.
-
-So I held possession constant, which means pulling the ball receipts and carries out of both sides of the equation, and the number flips positive. +0.20 at U17, and it held in 2024 and 2025 as well.
-
-What that means: give two junior sides the same amount of ball and the one making more tackles is winning.
-
-The part I did not expect is that in the NRL it stays negative in all four seasons. It does not flip.
-
-Same statistic. Opposite meaning depending on which grade you are standing on.
-
-916 games this season, five grades, two states. Four of the statistics we get shown most in junior footy behave like this. Half the junior win table is possession wearing a disguise.</pre>
-    <div class="post-foot"><b>Why it opens the series</b>Pure idea, no product, and the most
-    counter-intuitive thing in the archive. It also teaches the audience your method, which every
-    later post leans on.</div>
-  </div>
-
-  <div class="post">
-    <div class="post-head">
-      <div class="t"><span class="ix">Post 02 &middot; idea</span><h3>Dropped ball is not why your juniors lost</h3></div>
-      <div style="display:flex;gap:10px;align-items:center">
-        <span class="src">The Possession Mirage</span>
-        <button class="copybtn" type="button">Copy</button>
-      </div>
-    </div>
-    <pre class="copy">Following on from the tackle one, because this is the finding I least wanted to be true.
-
-Junior sides that drop more ball than their opposition lose. At U17 the correlation is -0.49. Every coach knows it and we all coach to it.
-
-Hold possession constant and it goes to +0.15. The effect is not just smaller. It is gone, and faintly the wrong way.
-
-Junior sides that drop more ball do lose. They lose because they had less of it, not because of the drops.
-
-Now the same test at the NRL. It is -0.56 raw, still -0.32 with possession held constant, and correctly signed in all three earlier seasons. Up there it is real.
-
-So ball security is a possession artefact in the juniors and a genuine lever at the top.
-
-I want to be careful about what that does and does not mean. It is not stop coaching catch-pass. The skill is the foundation of everything else and it is clearly a lever by the time they are playing seniors.
-
-What it means is this. If your U16s lost on the weekend and your review is three clips of dropped ball, you are probably reviewing the symptom. The question underneath it is why you did not have the ball.</pre>
-    <div class="post-foot"><b>Links back</b>Opens by naming post 1, so anyone arriving here has a
-    reason to scroll your profile. Pairs as a two-parter without being numbered.</div>
-  </div>
-
-  <div class="post">
-    <div class="post-head">
-      <div class="t"><span class="ix">Post 03 &middot; idea</span><h3>Stop telling your young half to run more</h3></div>
-      <div style="display:flex;gap:10px;align-items:center">
-        <span class="src">The Possession Mirage</span>
-        <button class="copybtn" type="button">Copy</button>
-      </div>
-    </div>
-    <pre class="copy">The most robust position-level finding I have, and it changed how I coach halves.
-
-Take a half's carry volume, meaning how often he carries compared to the opposition halves, and line it up against the margin.
-
-At U17 it is +0.08. At U19 it is -0.01. Flat. A junior half carrying often costs you nothing.
-
-By first grade it is -0.34, negative in all four senior seasons on record. And it survives the check I trust most: restrict it to games decided by eight points or fewer and it keeps about three quarters of its size, while most carry measures keep a quarter.
-
-A senior side whose halves carry more than the opposition halves loses ground. That is not a blowout artefact.
-
-Here is the separation that matters. Carry quality never stops mattering for a half. +0.57 at U17, still +0.35 at the NRL.
-
-So the instruction splits cleanly.
-
-Build your young half's carry quality. Do not build his carry volume.
-
-The volume is neutral while he is a junior, which is exactly why nobody notices, and it turns against him at the point he is trying to climb.
-
-The mirror image is the front row. Prop and lock carry volume is flat through every junior grade and positive at both senior grades. The ball goes to the middle in the men's game and to nobody in particular in the junior one.</pre>
-    <div class="post-foot"><b>The one most likely to travel coach to coach</b>It is a direct
-    instruction a coach can use on Tuesday, and it contradicts something almost every junior half
-    gets told.</div>
-  </div>
-
-  <div class="post">
-    <div class="post-head">
-      <div class="t"><span class="ix">Post 04 &middot; idea</span><h3>If you measure one thing, measure this</h3></div>
-      <div style="display:flex;gap:10px;align-items:center">
-        <span class="src">The Possession Mirage</span>
-        <button class="copybtn" type="button">Copy</button>
-      </div>
-    </div>
-    <pre class="copy">If you are only going to measure one thing, measure metres per carry.
-
-It is the only statistic I have tested that holds its grip from Cyril Connell all the way to first grade, in every season on record.
-
-+0.78 at U17. +0.82 at U19. +0.68 at U21 and Cup. +0.56 at the NRL.
-
-Eleven grade-seasons and it never drops below +0.56.
-
-Everything else either compresses away or was never there.
-
-Tackle efficiency is +0.75 at U17 and +0.23 at the NRL. Everyone becomes competent at first contact, so first contact stops separating sides.
-
-Penalties conceded are inert at every grade. Nothing in eleven grade-seasons gets past 0.21 and the sign wanders across zero, which is what a confirmed null looks like. Conceding fewer penalties than your opponent does not on its own move the margin.
-
-Measured against a side's own season average, a U17 team in its best fifth for carry efficiency wins by 14.9 points more than it usually does. In its worst fifth it loses by 13.4.
-
-One number, every grade. It is the closest thing to a universal lever in the sport, and it is the one I would build a junior program around.</pre>
-    <div class="post-foot"><b>The simple one</b>Every series needs a post with no twist in it. This is
-    the one a coach sends to another coach with no explanation attached.</div>
-  </div>
-
-  <div class="post">
-    <div class="post-head">
-      <div class="t"><span class="ix">Post 05 &middot; idea</span><h3>Your team sheet matters less the higher you go</h3></div>
-      <div style="display:flex;gap:10px;align-items:center">
-        <span class="src">The Possession Mirage</span>
-        <button class="copybtn" type="button">Copy</button>
-      </div>
-    </div>
-    <pre class="copy">This is the one that gets argued with most, so here is the working.
-
-Take every player's own rates for the season, leave out the match you are predicting, weight it by minutes. That is the squad as a selector could have known it before kickoff.
-
-Fit it against the margin.
-
-U17, it explains 31% of the result.
-U19, 28%.
-U21, 15%.
-Cup, 12%.
-NRL, 6.5%.
-
-Your team sheet decides a third of a junior game and almost none of a first grade one.
-
-The instinct is to read that as players mattering less at the top. It is not that. Look at the spread. The gap between two sides' squad quality falls from 1.32 metres per carry at U17 to 0.34 at the NRL. Fourfold, in every season, at every grade.
-
-Players do not stop mattering. The grades stop being unevenly matched.
-
-A junior fixture is often a mismatch on paper. A first grade fixture almost never is. The squad number loses its predictive power because there is less and less left for it to predict.
-
-The honest corollary, and it cost me a nice conclusion. Add the squad number to a model of what the side actually did on the day and it changes nothing at any grade. Selection predicts the result. It adds nothing once you know the result's own process.
-
-Use it for recruitment and for setting expectations. Not for match analysis.</pre>
-    <div class="post-foot"><b>Expect comments</b>This one draws argument, which is the point. Your
-    best follow-rate post of the year was the one with 364 comments.</div>
-  </div>
-
-  <div class="post">
-    <div class="post-head">
-      <div class="t"><span class="ix">Post 06 &middot; trust</span><h3>Six findings I had to delete</h3></div>
-      <div style="display:flex;gap:10px;align-items:center">
-        <span class="src">The Possession Mirage</span>
-        <button class="copybtn" type="button">Copy</button>
-      </div>
-    </div>
-    <pre class="copy">Six things I wrote down as findings this year and then had to delete. Two of them were already written up before the check that killed them.
-
-Feed the wingers. Wing carry volume is positive in 13 of 14 grade-seasons, +0.11 to +0.36. Reads like an instruction. Then restrict it to close games: +0.03 at U17, +0.08 at U21, -0.02 at Cup. At U21 the effect is +0.54 in games decided by 25 or more. Sides that are well ahead score out wide. The statistic is downstream of the result.
-
-Your worst defenders decide games, not your best. Looked overwhelming at all five grades. It is an artefact. One player's tackle efficiency lands on exactly 1.000 on 84 to 96% of team sheets, and a measure with no variance cannot correlate with anything.
-
-No lever is a straight line. And also, every lever is. Both came back perfectly clean for every lever at every grade, which should have been the giveaway. It was a property of how my table was laid out, not of football.
-
-Gainline metres beats metres per carry. Beat it at seven of eight positions in 2026. Did not replicate in 2023, 2024 or 2025. The two measures are near interchangeable.
-
-Kicking volume at the NRL. One beautiful curve in 2026. Then it is flat in 2023 and flatter in 2024.
-
-The passing reversal. The most dramatic number I found all year, +0.43 flipping to -0.55. The direction replicates. The magnitude is a reporting artefact and should not be quoted, including by me.
-
-I am putting these up because I think the deleted findings tell you more about whether to trust the rest than the findings do.</pre>
-    <div class="post-foot"><b>The audience builder</b>Coaches get sold certainty constantly. This is
-    the post that makes the other seven credible, and it belongs before the two product posts rather
-    than after.</div>
-  </div>
-
-  <div class="post">
-    <div class="post-head">
-      <div class="t"><span class="ix">Post 07 &middot; product</span><h3>My gym groups were unfair for a month</h3></div>
-      <div style="display:flex;gap:10px;align-items:center">
-        <span class="src">Junior Gym Generator</span>
-        <button class="copybtn" type="button">Copy</button>
-      </div>
-    </div>
-    <pre class="copy">My first version of gym groups was unfair and it took me a month to notice.
-
-Original logic. Composite strength score across the squad, rank them, split into groups. Simple enough.
-
-Two problems with it.
-
-Year 7s do not bench or squat. Loading a twelve year old's back squat to sort her into a gym group is a bad idea in any program, and I had built a system that needed the number.
-
-And adding kilos to seconds to centimetres and calling it a score is meaningless. The bench drowns out everything else purely because the number is bigger.
-
-What it does now.
-
-Tests are set per year level. Year 7 to 9 score on broad jump, med ball push and max hang, which is bodyweight power and age appropriate. Year 10 to 12 score on bench and squat.
-
-And the score is the average of each player's percentile rank within her own year group. Not raw numbers. Percentiles.
-
-So mixed units compare fairly, and a Year 8 is measured against Year 8s instead of against a Year 12's bench.
-
-The same fix solved both problems. Stop comparing numbers that were never comparable in the first place.
-
-Took about twenty minutes to change and a month to see. If you run a junior gym program and you are ranking a mixed-age squad on one composite number, it is worth checking what your biggest unit is doing to it.</pre>
-    <div class="post-foot"><b>Product post that reads as a confession</b>The build is the evidence,
-    the mistake is the hook. Nothing is being sold and the tool still gets named.</div>
-  </div>
-
-  <div class="post">
-    <div class="post-head">
-      <div class="t"><span class="ix">Post 08 &middot; wrap</span><h3>Why I am building any of this</h3></div>
-      <div style="display:flex;gap:10px;align-items:center">
-        <span class="src">the lot</span>
-        <button class="copybtn" type="button">Copy</button>
-      </div>
-    </div>
-    <pre class="copy">Everything I have posted over the last couple of months came out of the same frustration, so this one is the why.
-
-I coach. And almost none of my week was coaching. It was the Sunday night session plan, the parent update nobody reads, the testing data spread across four spreadsheets, and the player reviews I promised in Round 3 and delivered in Round 18.
-
-So I started building the things I wanted.
-
-A session planner where you plan the week once and the parent update writes itself off it.
-A junior gym generator that scores within year groups instead of across them.
-A conditioning generator.
-Player report PDFs that take a tap instead of a weekend.
-A film room, so clips stop living in someone's camera roll.
-
-And underneath all of it, DASH. 916 games this season across five grades and two states, which is where the posts about tackle counts and halves and carry metres came from.
-
-That is the actual loop. The analysis tells me what is worth coaching. The tools make it possible to coach it on a Tuesday night with thirty kids and no support staff.
-
-If you coach a girls program, a school academy or a development squad and your week looks like mine used to, have a look. Happy to walk anyone through any of it.
-
-And if you have read this far, what is the admin job in your week you would most like to never do again? Genuinely asking. It is usually where the next build comes from.</pre>
-    <div class="post-foot"><b>The only post that asks for anything</b>It earns the ask by arriving
-    eighth. The closing question is also your cheapest source of the next six posts.</div>
-  </div>
-</section>
-
-<section>
-  <span class="num">Running order</span>
-  <h2>Eight weeks</h2>
+  <span class="num">The links</span>
+  <h2>Which post carries which project</h2>
+  <p class="lead">Four of the ten. The other six sell nothing, which is what earns these four a
+  hearing.</p>
   <div class="tw">
     <table>
-      <thead><tr><th>Week</th><th>Post</th><th>Job it does</th><th>Judge it on</th></tr></thead>
+      <thead><tr><th>Post</th><th>Project</th><th>How to word it</th></tr></thead>
       <tbody>
-        <tr><td class="wk">1</td><td>The tackle count is lying to you</td><td>Teaches your method</td><td>Saves</td></tr>
-        <tr><td class="wk">2</td><td>Dropped ball is not why your juniors lost</td><td>Proves week 1 was not a one-off</td><td>Saves, replies</td></tr>
-        <tr><td class="wk">3</td><td>Stop telling your young half to run more</td><td>Gives them something to use</td><td>Shares</td></tr>
-        <tr><td class="wk">4</td><td>If you measure one thing, measure this</td><td>The clean, quotable one</td><td>Shares</td></tr>
-        <tr><td class="wk">5</td><td>Your team sheet matters less the higher you go</td><td>Starts the argument</td><td>Comments</td></tr>
-        <tr><td class="wk">6</td><td>Six findings I had to delete</td><td>Buys the trust</td><td>Saves, follows</td></tr>
-        <tr><td class="wk">7</td><td>My gym groups were unfair for a month</td><td>First tool named</td><td>Replies</td></tr>
-        <tr><td class="wk">8</td><td>Why I am building any of this</td><td>The one ask</td><td>Enquiries</td></tr>
+        <tr><td class="n">02</td><td>Drill library</td><td>"Wrote a few hundred of these up if you want somewhere to start."</td></tr>
+        <tr><td class="n">06</td><td>Film Room</td><td>"Built this because I kept losing them on delivery."</td></tr>
+        <tr><td class="n">08</td><td>Small sided games</td><td>"These are the ones I use for the competitive blocks."</td></tr>
+        <tr><td class="n">10</td><td>Session planner</td><td>"This is where the five blocks live across a season."</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="box cy">
-    <div class="h">After week 8</div>
-    <p>The order above is a cycle, not a campaign. Four or five findings, one deleted-findings post,
-    one build post, one wrap. Run it again from the idea bank below and the eighth post lands on an
-    audience that has watched you be careful seven times.</p>
+  <div class="box wn">
+    <div class="h">Before you post a link, check it opens</div>
+    <p>Every artifact in your library is <strong>private</strong> right now, including Coaching Brain,
+    Film Room, the planners and the position guides. A private link does nothing for anyone who taps
+    it. Each page's Share menu is where you change that, and it has to be done per page. Worth doing
+    the four above before post 02 goes out, and worth deciding whether Coaching Brain should ever be
+    public, since it holds your unfinished thinking rather than a finished product.</p>
+  </div>
+  <div class="box gd">
+    <div class="h">The cadence that suits this</div>
+    <p>One a week, and reply to every comment properly. The replies are the audience, not the posts.
+    A coach who gets a real answer from you comes back for the next one, and that is the whole
+    mechanism. Run the ten over ten weeks, then the bank below.</p>
   </div>
 </section>
 
 <section>
   <span class="num">Idea bank</span>
-  <h2>Where the next twenty come from</h2>
-  <p class="lead">Your archive is already full of these. Each line is a post that needs drafting,
-  not research.</p>
+  <h2>Already in your notes, not yet written</h2>
+  <p class="lead">Straight out of Coaching Brain. These are your words, so they need drafting rather
+  than researching.</p>
   <div class="bank">
-    <div class="bankset">
-      <h4>Findings &mdash; DASH and the try work</h4>
+    <div class="bs">
+      <h3>Notes in the inbox</h3>
       <ul>
-        <li><b>Try Origins</b> and <b>18s Girls Try Patterns</b> &mdash; where tries actually start, against where coaches think they do</li>
-        <li><b>How tries and line breaks happen</b> &mdash; the 17s and 19s women's read, and the first girls-specific post in the series</li>
-        <li><b>Position Levers</b> &mdash; one post per position, what that jersey is actually paid to do</li>
-        <li><b>The Eight Jobs</b> &mdash; the framework post; probably the best standalone idea you have</li>
-        <li><b>Rep Benchmarks</b> and <b>Average vs Elite</b> &mdash; what a ready U17 produces, cohort numbers only</li>
-        <li><b>Analyzer Season Model</b> &mdash; what a season looks like before it starts</li>
+        <li>How can we train communication and energy?<span>Nobody posts about this and every coach has the problem</span></li>
+        <li>What does training with purpose actually look like?<span>Pairs with the drill post</span></li>
+        <li>We need to love the ball and crave the ball.<span>Short, and very you</span></li>
+        <li>What are the unspoken parts of rugby league?<span>Could run as a series on its own</span></li>
+        <li>What should players know by the time they leave the academy?<span>Invites other coaches to list theirs</span></li>
       </ul>
     </div>
-    <div class="bankset">
-      <h4>Coaching craft</h4>
+    <div class="bs">
+      <h3>Open questions</h3>
       <ul>
-        <li><b>Middle Blueprint</b> and <b>Backrower Toolkit</b> &mdash; the position deep dives, one post each</li>
-        <li><b>Ball-Carrier Development Pack</b> &mdash; pairs directly with the metres-per-carry post</li>
-        <li><b>Eight-Week Contact Experiment</b> &mdash; you ran an experiment, so post the result including whether it worked</li>
-        <li><b>Soft Seven</b>, <b>Heavy Ten</b>, <b>Last Set</b>, <b>One Off The Fence</b> &mdash; concept posts, lowest drafting cost in the bank</li>
-        <li><b>The Fortnight Plan</b> &mdash; how to structure two weeks, for the coach with no support staff</li>
+        <li>How do we identify what a player actually needs?<span>Your line: most development time goes on what is easy to coach</span></li>
+        <li>What should a Year 7 to 12 progression look like?<span>Without one we re-teach every year and assume the rest</span></li>
+        <li>How do we create genuine connection between players?<span>The build half of post 07</span></li>
+        <li>How do we teach game understanding?<span>Seeing the game often and being asked what they saw</span></li>
       </ul>
     </div>
-    <div class="bankset">
-      <h4>Builds, in the post-07 voice</h4>
+    <div class="bs">
+      <h3>From the principle and the experiment</h3>
       <ul>
-        <li><b>Field Session Planner</b> &mdash; plan once, everything downstream reads from it</li>
-        <li><b>Conditioning Generator</b> &mdash; what you stopped prescribing and why</li>
-        <li><b>Film Room</b> and <b>Clip Farm</b> &mdash; the ten-minute self-review</li>
-        <li><b>Player Report Options</b> &mdash; the weekend that became a tap</li>
-        <li><b>Coaching Brain</b> and <b>Framework Brain</b> &mdash; where your thinking is kept</li>
-        <li><b>Hudl Gap Analysis</b> &mdash; careful one; make it about what coaches need, never about a competitor</li>
+        <li>Teach the game, not just the playbook<span>Write up the exceptions too, early season needs rules first</span></li>
+        <li>Competition Every Session, three weeks in<span>Post the result, including if it did not work</span></li>
+        <li>Where I overcoached this week<span>A recurring one. Coach reflection is your strongest register</span></li>
       </ul>
     </div>
-    <div class="bankset">
-      <h4>Posts you have not written yet</h4>
+    <div class="bs">
+      <h3>Ones you have not written down yet</h3>
       <ul>
-        <li>The stat you stopped using, and what replaced it</li>
-        <li>What you got wrong about girls' pathway data specifically</li>
-        <li>Why you measure a sixteen year old against first-grade levers at all, and the warning that comes with it</li>
-        <li>The U17 model reads NRL matches at 0.845 against the NRL's own 0.895; what that licenses and what it does not</li>
-        <li>A coach's question from post 08's comments, answered in full as its own post</li>
+        <li>What the players taught me this season<span>Reverse the direction, it always lands</span></li>
+        <li>The thing I am changing my mind about<span>Make it a regular slot</span></li>
+        <li>A coach's reply, answered in full as its own post<span>Cheapest and best content you will get</span></li>
       </ul>
     </div>
   </div>
 </section>
 
 <footer>
-  Drafted from your own artifacts: The Possession Mirage (916 matches, 2,166 with replication seasons,
-  5 grades, 2 states), PlayIQ Instagram Plan (85 feed posts, Oct 2025 to Oct 2026, Insights via
-  Windsor), Junior Gym Generator, Field Session Planner, Player Report Options and the Keebra planner
-  build. Every figure quoted in the drafts is taken from those pages rather than re-derived, so a
-  number that was provisional there is provisional here.
+  Drafted from Coaching Brain (your notes, open questions, the Teach the game principle, the
+  Competition Every Session experiment) and the two Fat Chats transcripts in its Voice and
+  Transcripts folder. Quotes in the voice section are yours, lifted from those transcripts.
+  The book lines in posts 01 and 02 are paraphrases of what you said on the recording, so check them
+  against Range before you publish them as quotes.
 </footer>
 </div>
 
@@ -574,24 +524,18 @@ document.querySelectorAll('.copybtn').forEach(function(btn){
     var card = btn.closest('.post');
     var pre = card && card.querySelector('pre.copy');
     if(!pre) return;
-    var text = pre.textContent;
     var done = function(){
-      btn.textContent = 'Copied';
-      btn.classList.add('done');
+      btn.textContent = 'Copied'; btn.classList.add('done');
       setTimeout(function(){ btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1800);
     };
-    try{
-      navigator.clipboard.writeText(text).then(done, function(){ select(pre, btn); });
-    }catch(e){ select(pre, btn); }
+    try{ navigator.clipboard.writeText(pre.textContent).then(done, function(){ sel(pre, btn); }); }
+    catch(e){ sel(pre, btn); }
   });
 });
-function select(pre, btn){
+function sel(pre, btn){
   try{
-    var r = document.createRange();
-    r.selectNodeContents(pre);
-    var s = window.getSelection();
-    s.removeAllRanges();
-    s.addRange(r);
+    var r = document.createRange(); r.selectNodeContents(pre);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
     btn.textContent = 'Selected';
     setTimeout(function(){ btn.textContent = 'Copy'; }, 1800);
   }catch(e){}
