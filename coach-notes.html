@@ -3,13 +3,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: reading column. Commentary in sans, post drafts in serif slabs so the two voices never blur. */
+/* Layout: reading column. Two tracks of drafts; commentary sans, draft copy serif, so voices never blur. */
 :root{
   color-scheme:light;
   --paper:#FBF9F6; --surface:#FFFFFF; --surface-2:#F2EEE9;
   --ink:#211F1D; --ink-2:#585149; --ink-3:#8A8178;
   --line:#E4DDD3; --line-2:#D3C9BC;
   --accent:#7B2233; --accent-soft:#F3E5E7; --accent-line:#E0C3C8; --accent-ink:#611A28;
+  --build:#1B5E6B; --build-soft:#E2EFF1; --build-line:#B9D6DB;
   --good:#3C6A4C; --good-soft:#E6EFE7; --warn:#8E6318; --warn-soft:#F5EBD9;
   --shadow:0 1px 2px rgba(33,31,29,.04), 0 6px 18px rgba(33,31,29,.05);
   --sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,sans-serif;
@@ -22,6 +23,7 @@
   --ink:#EDE7E0; --ink-2:#ADA49A; --ink-3:#827A71;
   --line:#332F2B; --line-2:#443E38;
   --accent:#CE6076; --accent-soft:#332024; --accent-line:#4C2E35; --accent-ink:#E9A5B1;
+  --build:#66C2CE; --build-soft:#14262A; --build-line:#2C474D;
   --good:#82B08F; --good-soft:#1E2A21; --warn:#D3A45E; --warn-soft:#2C2418;
   --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.22);
 }}
@@ -31,6 +33,7 @@
   --ink:#EDE7E0; --ink-2:#ADA49A; --ink-3:#827A71;
   --line:#332F2B; --line-2:#443E38;
   --accent:#CE6076; --accent-soft:#332024; --accent-line:#4C2E35; --accent-ink:#E9A5B1;
+  --build:#66C2CE; --build-soft:#14262A; --build-line:#2C474D;
   --good:#82B08F; --good-soft:#1E2A21; --warn:#D3A45E; --warn-soft:#2C2418;
   --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.22);
 }
@@ -67,6 +70,7 @@ section:last-of-type{border-bottom:0}
 .box .h{font-family:var(--serif);font-weight:600;font-size:1rem;margin-bottom:5px}
 .box.gd{border-left-color:var(--good)}
 .box.wn{border-left-color:var(--warn)}
+.box.bl{border-left-color:var(--build)}
 
 .voice{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1px;
   background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:18px 0}
@@ -85,13 +89,24 @@ ol.flow p{font-size:.95rem;color:var(--ink-2);margin:0}
 ul.clean{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:8px}
 ul.clean li{font-size:.96rem}
 
+/* track banner */
+.track{border:1px solid var(--build-line);background:var(--build-soft);border-radius:10px;
+  padding:14px 17px;margin:0 0 20px}
+.track .tl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--build);display:block;margin-bottom:5px}
+.track h3{margin-bottom:5px}
+.track p{margin:0;font-size:.95rem;color:var(--ink-2)}
+.track.b{border-color:var(--accent-line);background:var(--accent-soft)}
+.track.b .tl{color:var(--accent-ink)}
+
 /* post cards */
 .post{border:1px solid var(--line-2);border-radius:11px;background:var(--surface);
   margin:0 0 20px;overflow:hidden;box-shadow:var(--shadow)}
 .ph{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline;justify-content:space-between;
   padding:13px 16px;border-bottom:1px solid var(--line);background:var(--surface-2)}
 .ph .t{display:flex;flex-direction:column;gap:3px;min-width:0}
-.ph .ix{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--accent)}
+.ph .ix{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--build)}
+.post.coach .ph .ix{color:var(--accent)}
 .ph h3{font-size:1.02rem}
 .copybtn{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
   padding:7px 12px;border:1px solid var(--line-2);border-radius:7px;background:var(--surface);
@@ -134,71 +149,331 @@ footer{padding-top:26px;color:var(--ink-3);font-size:.84rem}
 
 <div class="page">
 <header>
-  <span class="label">Fat Chats, written down</span>
+  <span class="label">Building in public, for coaches</span>
   <h1>Coach notes</h1>
-  <p class="sub">Ten posts in your own voice, pulled out of Coaching Brain and the Fat Chats
-  transcripts. Each one throws out something you are actually chewing on, admits you have not
-  solved it, and asks other coaches what they do. The products get a mention at the end, not a pitch.</p>
+  <p class="sub">Twenty drafts in your voice, on two tracks. The build track is the spine: what you
+  are making, why, what it broke, and how it gives a coach their week back. The coaching track is
+  kept for texture. Nothing here asks you to claim you coach better than the reader.</p>
   <div class="meta">
-    <span>10 drafts, copy-ready</span><span>sourced from your notes and transcripts</span>
+    <span>10 build + 10 coaching</span><span>from Coaching Brain and Fat Chats</span>
     <span>1 Dec 2026</span>
   </div>
 </header>
 
 <section>
+  <span class="num">What you talk about</span>
+  <h2>The builder register solves the problem the coaching one creates</h2>
+  <p class="lead">You said you hate talking about your coaching and asked what you talk about
+  instead. The answer was in the same message.</p>
+  <p>A coaching-philosophy post asks you to claim you understand footy better than the person
+  reading it. That is the claim you do not want to make, and you are right not to want it. There
+  are people with thirty years on you and the voice in your head saying so is not wrong about the
+  arithmetic.</p>
+  <p>A build post asks you to claim something completely different: <strong>I had this problem, I
+  made this, here is what it cost me and what it saved.</strong> That is demonstrable. It does not
+  rank you against anyone. And it gets stronger the less you claim, which is the opposite of how
+  the coaching register works.</p>
+  <div class="box bl">
+    <div class="h">The sentence that unlocks the whole series</div>
+    <p>"I am not the best coach. I just got sick of losing my Sundays." That is a better opening than
+    any philosophy post, and it is true, and it means every post after it is about the work rather
+    than about you.</p>
+  </div>
+  <p>It also happens to be the honest growth argument. Your words: <em>more coaches get better is
+  how it grows.</em> You can coach thirty kids. A planner that takes ninety minutes off two hundred
+  coaches' Sundays is a bigger contribution than anything you will do on a field, and it is the one
+  you are uniquely able to make.</p>
+  <div class="box">
+    <div class="h">So the tactical stuff does not disappear, it just stops being the spine</div>
+    <p>Track B is still there and still worth posting. The difference is that a coaching idea now
+    arrives as something a build taught you, which is a position you can hold comfortably. Post B09
+    is the model: tagging your own drill library told you most of your drills had no decision in
+    them. You are not claiming expertise. You are reporting what the tool showed you about your own
+    sessions.</p>
+  </div>
+</section>
+
+<section>
   <span class="num">The voice</span>
   <h2>What makes it sound like you</h2>
-  <p class="lead">Taken off the transcripts, so you can write the next twenty yourself without
+  <p class="lead">Off the Fat Chats transcripts, so you can write the next twenty yourself without
   them drifting into marketing.</p>
   <div class="voice">
     <div class="v"><b>You disclaim, constantly</b><p><q>I am in no way an expert.</q>
       <q>Don't take them for gospel.</q> <q>I could be wrong, I'd love someone to challenge me on this.</q>
-      It is the opposite of thought leadership and it is why coaches will talk back.</p></div>
-    <div class="v"><b>You think in tensions, not answers</b><p>Chaos against instruction. Performing now
-      against developing long term. You name both sides and sit in the middle rather than resolving it.</p></div>
+      Keep this. It is why coaches reply.</p></div>
+    <div class="v"><b>You think in tensions, not answers</b><p>Performing now against developing long
+      term. You name both sides and sit in the middle rather than resolving it.</p></div>
     <div class="v"><b>You tell on yourself</b><p><q>It feels like you're the worst coach in the world.</q>
-      <q>Oh my goodness.</q> The drill got torn to shreds. The session you'd rather forget.</p></div>
-    <div class="v"><b>The constraint is always stated</b><p>Six games for a state championship. Four days
-      in a row. Five games of school footy, seven with finals. It is what makes the dilemma real.</p></div>
-    <div class="v"><b>You end on a question you mean</b><p><q>Are you building performers or decision
-      makers?</q> <q>Are you stepping in because they need clarity, or because you're uncomfortable
-      with the struggle?</q></p></div>
+      <q>Oh my goodness.</q> In the build track this becomes the thing you built and binned.</p></div>
+    <div class="v"><b>The constraint is always stated</b><p>Six games for a state championship. Thirty
+      kids, no support staff, twice a week. It is what makes the problem real.</p></div>
+    <div class="v"><b>You end on a question you mean</b><p>In the build track the question has a job:
+      it tells you what to make next.</p></div>
     <div class="v"><b>The language is loose and spoken</b><p>Give it a crack. So I guess. Sort of.
-      Don't get me wrong. Lego blocks, Transformers, Power Rangers, if you know you know. Keep it.</p></div>
-  </div>
-  <div class="box">
-    <div class="h">One thing to protect</div>
-    <p>These read as a coach thinking out loud, which only works while it is true. The moment a post
-    has a tidy answer and a call to action it becomes an ad, and the audience that was going to reply
-    stops replying. If you have actually solved something, that is a different post.</p>
+      Don't get me wrong. Lego blocks, Transformers, if you know you know. Keep all of it.</p></div>
   </div>
 </section>
 
 <section>
-  <span class="num">The shape</span>
-  <h2>Five beats, about 150 words</h2>
-  <ol class="flow">
-    <li><h3>The thing you are chewing on</h3><p>Stated flat, in one or two lines. No setup, no hook
-      writing.</p></li>
-    <li><h3>Why it is hard, with your real constraint</h3><p>Six games. Twice a week. Thirty kids and
-      no support staff.</p></li>
-    <li><h3>A story or a specific example</h3><p>Preferably one where you come off second best. The
-      short side drill is the model.</p></li>
-    <li><h3>Where you have landed, loosely held</h3><p>What you are trying at the moment, flagged as
-      a try rather than a method.</p></li>
-    <li><h3>A real question, then the link if there is one</h3><p>The question is the post's job. The
-      link is a PS, and six of the ten below do not have one.</p></li>
-  </ol>
-</section>
-
-<section>
-  <span class="num">The posts</span>
-  <h2>Ten drafts</h2>
-  <p class="lead">Loosest first. These are deliberately not polished, because polished is the thing
-  that kills the replies.</p>
+  <span class="num">Track A</span>
+  <h2>The build posts</h2>
+  <div class="track">
+    <span class="tl">The spine &middot; roughly 3 of every 4 posts</span>
+    <h3>What I am making, and whether it worked</h3>
+    <p>Each one names a job that eats a coach's week, what you built against it, and what it cost.
+    The question at the end is doing real work: it is your build queue.</p>
+  </div>
 
   <div class="post">
-    <div class="ph"><div class="t"><span class="ix">01 &middot; from Fat Chats 1</span>
+    <div class="ph"><div class="t"><span class="ix">B01 &middot; the opener</span>
+      <h3>Why I do not talk about my coaching</h3></div>
+      <button class="copybtn" type="button">Copy</button></div>
+    <pre class="copy">Something I should probably just say out loud.
+
+I find it weird talking about my coaching.
+
+Every time I go to write something about how to coach, there is a voice going, who are you to say that. There are blokes who have been doing this thirty years. I have got six games and a school term.
+
+So I have worked out what I actually want to talk about, and it is not my coaching philosophy.
+
+It is the building.
+
+I love making things. I love taking a job that eats my Sunday night and turning it into something that takes four minutes. That is the part I would happily talk about all day, and it does not require me to be the best coach in the room. It just requires me to have had the problem.
+
+So that is what this is going to be. What I am building, why I built it, what broke, and whether it actually saved anyone any time.
+
+I am not the best coach. I just got sick of losing my Sundays.
+
+If you coach and your week is mostly admin, you are who I am building for. And if you reckon I am solving the wrong problem, tell me, because that is genuinely the most useful thing you could do.</pre>
+    <div class="pf"><b>No link</b>Says the imposter thing out loud and turns it into the premise.
+    Everything after this is about the work instead of about you.</div>
+  </div>
+
+  <div class="post">
+    <div class="ph"><div class="t"><span class="ix">B02 &middot; the problem</span>
+      <h3>Where a coaching week actually goes</h3></div>
+      <button class="copybtn" type="button">Copy</button></div>
+    <pre class="copy">Audited my own week last season and it annoyed me.
+
+Sunday night, session plan for Tuesday and Thursday. Ninety minutes, more if I am starting from a blank page.
+
+Parent update. Thirty minutes. I would skip it most weeks, which somehow made it worse.
+
+Testing data. Four spreadsheets, none of them talking to each other. An hour every time I touched it.
+
+Player reviews. Promised in Round 3. Delivered in Round 18. Be honest, you have done the same.
+
+Chasing who is actually turning up. Constant.
+
+Amount of actual coaching in that list: none of it.
+
+The bit that got me is that none of it is hard. It is just repetitive, it has to happen every single week, and it lands in the exact window where I have got the least left in the tank.
+
+So that became the list I build against. Not the interesting coaching problems. The boring ones that eat the time.
+
+What is the one on your list you would pay to never do again? Genuinely asking. It is where I get every idea I have had.</pre>
+    <div class="pf"><b>No link</b>The problem statement for the whole series. Also the post most likely
+    to get long replies, which is your build queue.</div>
+  </div>
+
+  <div class="post">
+    <div class="ph"><div class="t"><span class="ix">B03 &middot; a build decision</span>
+      <h3>Plan it once, let everything else read it</h3></div>
+      <button class="copybtn" type="button">Copy</button></div>
+    <pre class="copy">The best decision I made in the planner is not a feature, and it sounds boring.
+
+The session is data, not a document.
+
+Here is what that actually buys.
+
+Every session has a focus, an objective, work-ons, a warm up game. Because those are fields rather than a Word doc, everything else can read them.
+
+The parent update writes itself off the session I already planned.
+The weekly training menu checklist knows what is on.
+The season overview can tell me I have run ball security as my focus five weeks straight and have not touched kick return since February. Which it did. Which was confronting.
+
+I did not plan any of that. I built the planner first, then worked out that if the session was proper data I would never have to type the same thing twice.
+
+That is the thing I keep relearning on every project. Enter it once. Let everything else read it.
+
+Anyone else building stuff for their own program? What was the decision that unlocked the rest of yours?</pre>
+    <div class="pf"><b>Link</b>Session planner. Mention it as the thing the decision lives in.</div>
+  </div>
+
+  <div class="post">
+    <div class="ph"><div class="t"><span class="ix">B04 &middot; a mistake</span>
+      <h3>My gym groups were unfair for a month</h3></div>
+      <button class="copybtn" type="button">Copy</button></div>
+    <pre class="copy">My first version of gym groups was unfair and it took me a month to notice.
+
+Original logic. Composite strength score across the squad, rank them, split into groups. Simple enough.
+
+Two problems with it.
+
+Year 7s do not bench or squat. Loading a twelve year old's back squat to sort her into a gym group is a bad idea in any program, and I had built a system that needed the number.
+
+And adding kilos to seconds to centimetres and calling it a score is meaningless. The bench drowns out everything else purely because the number is bigger.
+
+What it does now.
+
+Tests are set per year level. Year 7 to 9 score on broad jump, med ball push and max hang, which is bodyweight power and age appropriate. Year 10 to 12 score on bench and squat.
+
+And the score is the average of each player's percentile rank within her own year group. Not raw numbers. Percentiles.
+
+So mixed units compare fairly, and a Year 8 is measured against Year 8s instead of against a Year 12's bench.
+
+Same fix solved both problems. Stop comparing numbers that were never comparable.
+
+Twenty minutes to change. A month to see. If you rank a mixed-age squad on one composite number, worth checking what your biggest unit is doing to it.</pre>
+    <div class="pf"><b>Link</b>Junior Gym Generator. The mistake is the hook, the build is the
+    evidence, and nothing needs selling.</div>
+  </div>
+
+  <div class="post">
+    <div class="ph"><div class="t"><span class="ix">B05 &middot; the failures</span>
+      <h3>Things I built that nobody used</h3></div>
+      <button class="copybtn" type="button">Copy</button></div>
+    <pre class="copy">Things I have built for my own program and thrown away. Probably more useful than the stuff that worked.
+
+A wellness survey. Nobody filled it in past week two. Turns out if it is not on the way to something they already do, it does not happen.
+
+An attendance system with a QR code. Worked perfectly. Completely unnecessary. I can see who is there, I am standing in front of them.
+
+A big dashboard with every number on it. Looked unreal. I did not make a single decision off it in a season. Replaced it with two lists, who has improved and who has dropped off, and I use those weekly.
+
+A player app. The kids did not want another app. That one hurt a bit.
+
+The pattern is obvious in hindsight. Anything that needed someone else to change their behaviour died. Anything that removed a job I was already doing survived.
+
+Which is now the test I put every idea through before I build it, and it has killed about half of them.
+
+What have you built that nobody used?</pre>
+    <div class="pf"><b>No link</b>The trust post for this track, same job the deleted-findings post did
+    for the other one. Put it early.</div>
+  </div>
+
+  <div class="post">
+    <div class="ph"><div class="t"><span class="ix">B06 &middot; current project</span>
+      <h3>The drill builder taught me about my own sessions</h3></div>
+      <button class="copybtn" type="button">Copy</button></div>
+    <pre class="copy">Been building a drill builder and it has forced me into something uncomfortable.
+
+The question I could not avoid. What actually makes a drill worth keeping?
+
+I started with a form. Name, description, diagram, done. Useless. I ended up with a couple of hundred drills and no way to find the right one on a Tuesday.
+
+So now every drill has to carry what it is actually for. What problem it solves. Where the decision is. Where the competition is. Whether there is any uncertainty in it. How many meaningful reps a player really gets.
+
+That turned into a filter. And the filter turned into a finding about my own library I did not enjoy.
+
+A big chunk of my drills had no decision in them at all. Lines, cones, everyone already knows what happens next.
+
+They were not bad drills. They just were not teaching what I thought they were teaching.
+
+Building the thing taught me more about my own sessions than running them did, which I genuinely did not expect.
+
+If you tagged your drills by where the decision is, what percentage would survive?</pre>
+    <div class="pf"><b>Link</b>Drill library. This is the model for the whole approach: a coaching
+    insight you earned by building, not by claiming.</div>
+  </div>
+
+  <div class="post">
+    <div class="ph"><div class="t"><span class="ix">B07 &middot; current project</span>
+      <h3>Team HQ, and the decision I am stuck on</h3></div>
+      <button class="copybtn" type="button">Copy</button></div>
+    <pre class="copy">Current project, and I am stuck on a decision I would like some help with.
+
+Team HQ. One place a program lives. Staff sign in, see their squads, the session plans, the testing, the reports, who is doing what job this week.
+
+The problem I keep hitting is how much structure to impose.
+
+Too loose and it is a shared folder with extra steps. Too rigid and every club says that is not how we do it, because no two programs run the same way. A school academy, a club pathway team and a rep squad genuinely need different things, and I have built three versions trying to pretend they do not.
+
+Where I have landed for now. The spine is fixed, everything else is yours. Weeks, sessions, players, staff are fixed. What you track about them is up to you.
+
+Not convinced it is right yet. The risk is that fully flexible means nobody gets a default that works, and most coaches want to be handed something that works on day one.
+
+If you run a program, what is the one thing a system like this absolutely must not force you to do?</pre>
+    <div class="pf"><b>Link</b>Team HQ, as a work in progress. Asking for help on a live decision is
+    the most engaging post type you have.</div>
+  </div>
+
+  <div class="post">
+    <div class="ph"><div class="t"><span class="ix">B08 &middot; the offer</span>
+      <h3>What is free and what I charge for</h3></div>
+      <button class="copybtn" type="button">Copy</button></div>
+    <pre class="copy">Should probably explain what I actually do with all this, because people have asked.
+
+Most of it is free, and that is not a funnel.
+
+The planners, the position guides, the drill stuff. Free, because a coach at a club with no budget is exactly who needs them most, and because I built them for myself anyway, so somebody else using it costs me nothing.
+
+What I charge for is anything that costs me time per club. Setting it up for your program. The analysis side. Running a workshop or a coaches night. That is hours out of my week, so that is paid.
+
+The honest reason I would rather give the tools away. More coaches getting better is how this game grows, and tools are the cheapest way I can do anything about that. I can coach thirty kids. A planner that saves two hundred coaches a Sunday night is a bigger contribution than anything I will manage on a field.
+
+Sounds grand written down. Really I would just rather it got used than sat on my laptop.
+
+If you want any of it, say so and I will send it through.</pre>
+    <div class="pf"><b>Links</b>The one post where several links belong. It only works this plainly
+    because the posts before it sold nothing.</div>
+  </div>
+
+  <div class="post">
+    <div class="ph"><div class="t"><span class="ix">B09 &middot; the thesis</span>
+      <h3>More coaches get better is how the game grows</h3></div>
+      <button class="copybtn" type="button">Copy</button></div>
+    <pre class="copy">The thing sitting underneath everything I build.
+
+More coaches getting better is how the game grows.
+
+Not more pathways. Not more academies. Not better identification. Those matter, but they are all downstream.
+
+Here is the reasoning. Every kid's experience of rugby league is basically their coach. Not the club, not the program, not the pathway. The person running Tuesday night. And a lot of those people are volunteers who got handed a team and no resources and are doing their absolute best with what they can find on YouTube.
+
+So if you want this game better in ten years, that is where the leverage is. Not in finding the best fifteen year olds, we are already good at that. In making the average Tuesday night better.
+
+Which is exactly why I keep building tools instead of writing a coaching philosophy. A philosophy helps the coaches who already read philosophies. A planner that takes ninety minutes off your Sunday helps the bloke who was never going to read anything.
+
+Am I wrong about where the leverage is? This is the one I would most like to be argued with on.</pre>
+    <div class="pf"><b>No link</b>Your strongest post. It is generous, it is arguable, and it needs no
+    coaching authority at all.</div>
+  </div>
+
+  <div class="post">
+    <div class="ph"><div class="t"><span class="ix">B10 &middot; the engine</span>
+      <h3>Tell me what to build</h3></div>
+      <button class="copybtn" type="button">Copy</button></div>
+    <pre class="copy">Open question, and I will actually build something out of the answers.
+
+What is the job in your coaching week that takes the longest and teaches the kids nothing?
+
+Not the hard coaching problems. The admin. The thing you do every week and resent doing.
+
+I will go first. Mine was the parent update. Thirty minutes, every week, and I would skip it and then feel guilty about skipping it. Built something that writes it off the session plan I had already done. Takes about four minutes now.
+
+Reply with yours. If a few of you say the same thing I will have a crack at it and send it back to whoever asked for it.
+
+That is not a gimmick. It is genuinely how every single thing I have built has happened so far.</pre>
+    <div class="pf"><b>No link</b>Run this one roughly monthly. It is the loop: ask, build, show, ask
+    again. Every reply is a post you have not had to think of.</div>
+  </div>
+</section>
+
+<section>
+  <span class="num">Track B</span>
+  <h2>The coaching posts, kept</h2>
+  <div class="track b">
+    <span class="tl">Texture &middot; roughly 1 of every 4 posts</span>
+    <h3>Thinking out loud, not teaching</h3>
+    <p>These stay because they are good and because a build-only feed reads like a product account.
+    Post them as open questions, which is what they already are. Every one ends on something you
+    have not resolved, so none of them positions you as the expert.</p>
+  </div>
+
+  <div class="post coach">
+    <div class="ph"><div class="t"><span class="ix">C01 &middot; Fat Chats 1</span>
       <h3>When do you step in?</h3></div>
       <button class="copybtn" type="button">Copy</button></div>
     <pre class="copy">Been battling with this one all season.
@@ -218,37 +493,12 @@ Problem is, when you are standing there watching a drill get torn to shreds, it 
 So the question I keep asking myself, and I reckon it is the useful one. When I step in, am I stepping in because they need clarity, or because I am uncomfortable with the struggle?
 
 Genuinely do not have this sorted. Keen to hear how other people handle it, especially anyone coaching short campaigns.</pre>
-    <div class="pf"><b>No link</b>Opens the whole thing. It is the Fat Chats episode one question and
-    the best one you have.</div>
+    <div class="pf"><b>No link</b>The best of the coaching set. Hold it until the build track has run
+    a few weeks.</div>
   </div>
 
-  <div class="post">
-    <div class="ph"><div class="t"><span class="ix">02 &middot; from Fat Chats 1</span>
-      <h3>If the drill looks good it is probably a bad drill</h3></div>
-      <button class="copybtn" type="button">Copy</button></div>
-    <pre class="copy">Changed my mind on something this year.
-
-If a drill looks really good, it is probably not a good drill.
-
-It makes me look good. Feels good. Everyone is executing, the shape is clean, the parents on the fence think we know what we are doing.
-
-But here is the line that has been nagging me. If you are doing too well when you test yourself, wait longer before practising the same material again, so the test is harder when you do.
-
-So if they are nailing it every time, it is too predictable. Too controlled. Not enough like the game.
-
-Which means my job is to break it. Add a defender. Take a cue away. Remove the cones. Put time pressure on.
-
-Training is the one place they are allowed to stuff up. If I am not creating chances for them to get it wrong, I do not think I am doing my job.
-
-Still working out how far to push before it stops being learning and just becomes a mess. I have definitely gone too far and had a session I would rather forget.
-
-What is your test for whether a drill has gone too easy?</pre>
-    <div class="pf"><b>Link</b>The drill library, as a PS: "a few hundred of these written up if you
-    want somewhere to start."</div>
-  </div>
-
-  <div class="post">
-    <div class="ph"><div class="t"><span class="ix">03 &middot; from Fat Chats 1</span>
+  <div class="post coach">
+    <div class="ph"><div class="t"><span class="ix">C02 &middot; Fat Chats 1</span>
       <h3>They told me the answer and then did nothing</h3></div>
       <button class="copybtn" type="button">Copy</button></div>
     <pre class="copy">Had a moment at training that I am still thinking about.
@@ -270,33 +520,11 @@ Oh my goodness.
 So what do I do with that? They clearly know it. Knowing it and doing it are completely different things, and I am not convinced questioning alone bridges that gap.
 
 Anyone got a way of closing the distance between they can say it and they can do it?</pre>
-    <div class="pf"><b>No link</b>The most human post in the set. Costs you nothing and buys the most
-    goodwill.</div>
+    <div class="pf"><b>No link</b>Costs nothing, buys the most goodwill. Pure story, no claim.</div>
   </div>
 
-  <div class="post">
-    <div class="ph"><div class="t"><span class="ix">04 &middot; from Fat Chats 1</span>
-      <h3>Coaching from behind the posts</h3></div>
-      <button class="copybtn" type="button">Copy</button></div>
-    <pre class="copy">Genuine question, and I do not have an answer.
-
-If I am standing behind the posts during a game telling them what to look for, is that good coaching, or am I hurting their long term development?
-
-Because they get used to it. Someone behind them, giving them the picture.
-
-What happens at 19 when nobody is there?
-
-But then. You play sport to win. And as a grown adult I can see things a 15 year old cannot see yet. So is it wrong to say it out loud?
-
-I go back and forth on this constantly. Even the softer version, where I ask questions instead of giving answers. Is a game actually the right moment for questions? Or is that the one time they deserve a straight answer?
-
-What do you do? And has anyone genuinely changed their approach on this, rather than just thinking about it like I am?</pre>
-    <div class="pf"><b>No link</b>You asked for discussion on exactly this in the transcript. Post it
-    as the question it already is.</div>
-  </div>
-
-  <div class="post">
-    <div class="ph"><div class="t"><span class="ix">05 &middot; from Fat Chats 2</span>
+  <div class="post coach">
+    <div class="ph"><div class="t"><span class="ix">C03 &middot; Fat Chats 2</span>
       <h3>Who taught you how to train?</h3></div>
       <button class="copybtn" type="button">Copy</button></div>
     <pre class="copy">Cannot stop thinking about this one.
@@ -318,12 +546,12 @@ The other one I keep coming back to is teacher stuff. I do, we do, you do. In fo
 Do not get me wrong, I love throwing players in the deep end. But if that is the plan, do not start them in the shallow and then act surprised. Teach them how to swim first.
 
 Does anyone actually teach learning as a skill in their program? Happy to steal it if you do.</pre>
-    <div class="pf"><b>No link</b>Your most transferable idea and it is not even about footy, which is
-    why it will travel furthest.</div>
+    <div class="pf"><b>No link</b>Not really about footy, which is why it travels furthest of the
+    coaching set.</div>
   </div>
 
-  <div class="post">
-    <div class="ph"><div class="t"><span class="ix">06 &middot; from Coaching Brain</span>
+  <div class="post coach">
+    <div class="ph"><div class="t"><span class="ix">C04 &middot; Coaching Brain</span>
       <h3>They do not watch enough footy</h3></div>
       <button class="copybtn" type="button">Copy</button></div>
     <pre class="copy">A theory I am fairly convinced of and cannot prove.
@@ -339,12 +567,12 @@ Which has got me thinking video might be the best teacher we have got. Not video
 Still working out the delivery. Short position specific playlists is where I have landed. If you are a fullback you get ten clips of NRLW fullbacks doing the job, not a forty minute full game nobody watches.
 
 Am I overrating this? And if you are doing video well with juniors, how are you actually getting them to watch it? That is the part I keep losing.</pre>
-    <div class="pf"><b>Link</b>Film Room. Mention it as what you built to solve your own delivery
-    problem, not as a product.</div>
+    <div class="pf"><b>Link</b>Film Room, as what you built for your own delivery problem. The natural
+    bridge between the two tracks.</div>
   </div>
 
-  <div class="post">
-    <div class="ph"><div class="t"><span class="ix">07 &middot; from Coaching Brain</span>
+  <div class="post coach">
+    <div class="ph"><div class="t"><span class="ix">C05 &middot; Coaching Brain</span>
       <h3>High care, not high performance</h3></div>
       <button class="copybtn" type="button">Copy</button></div>
     <pre class="copy">Wrote this down months ago and keep coming back to it.
@@ -360,12 +588,11 @@ What I can see is where it shows up. So that is roughly what I am watching now. 
 Have not worked out how you build it on purpose though. Camps help. Doing something hard together helps. Past that I am guessing.
 
 How do you build genuine connection in a squad that only sees each other twice a week?</pre>
-    <div class="pf"><b>No link</b>Short, quotable, and the line itself is the hook. This is the one
-    that gets screenshotted.</div>
+    <div class="pf"><b>No link</b>Short and quotable. The line is the hook.</div>
   </div>
 
-  <div class="post">
-    <div class="ph"><div class="t"><span class="ix">08 &middot; from Coaching Brain</span>
+  <div class="post coach">
+    <div class="ph"><div class="t"><span class="ix">C06 &middot; Coaching Brain</span>
       <h3>How often do you actually compete?</h3></div>
       <button class="copybtn" type="button">Copy</button></div>
     <pre class="copy">How often do you actually compete at training?
@@ -383,12 +610,56 @@ Three weeks. What I am watching for is energy, how loud they are, skill executio
 What I have not worked out is where the line sits. Too much competition and I reckon skill quality drops and the same four kids win everything.
 
 Has anyone run something like this? Where is your line?</pre>
-    <div class="pf"><b>Link</b>Small sided games out of the planner. "These are the ones I use for the
-    competitive blocks."</div>
+    <div class="pf"><b>Link</b>Small sided games. Also sets up a follow-up post reporting what the
+    three weeks actually did.</div>
   </div>
 
-  <div class="post">
-    <div class="ph"><div class="t"><span class="ix">09 &middot; from Coaching Brain</span>
+  <div class="post coach">
+    <div class="ph"><div class="t"><span class="ix">C07 &middot; Fat Chats 1</span>
+      <h3>If the drill looks good it is probably a bad drill</h3></div>
+      <button class="copybtn" type="button">Copy</button></div>
+    <pre class="copy">Changed my mind on something this year.
+
+If a drill looks really good, it is probably not a good drill.
+
+It makes me look good. Feels good. Everyone is executing, the shape is clean, the parents on the fence think we know what we are doing.
+
+But here is the line that has been nagging me. If you are doing too well when you test yourself, wait longer before practising the same material again, so the test is harder when you do.
+
+So if they are nailing it every time, it is too predictable. Too controlled. Not enough like the game.
+
+Which means my job is to break it. Add a defender. Take a cue away. Remove the cones. Put time pressure on.
+
+Training is the one place they are allowed to stuff up. If I am not creating chances for them to get it wrong, I do not think I am doing my job.
+
+Still working out how far to push before it stops being learning and just becomes a mess. I have definitely gone too far and had a session I would rather forget.
+
+What is your test for whether a drill has gone too easy?</pre>
+    <div class="pf"><b>Link</b>Drill library. Pairs directly with build post B06.</div>
+  </div>
+
+  <div class="post coach">
+    <div class="ph"><div class="t"><span class="ix">C08 &middot; Fat Chats 1</span>
+      <h3>Coaching from behind the posts</h3></div>
+      <button class="copybtn" type="button">Copy</button></div>
+    <pre class="copy">Genuine question, and I do not have an answer.
+
+If I am standing behind the posts during a game telling them what to look for, is that good coaching, or am I hurting their long term development?
+
+Because they get used to it. Someone behind them, giving them the picture.
+
+What happens at 19 when nobody is there?
+
+But then. You play sport to win. And as a grown adult I can see things a 15 year old cannot see yet. So is it wrong to say it out loud?
+
+I go back and forth on this constantly. Even the softer version, where I ask questions instead of giving answers. Is a game actually the right moment for questions? Or is that the one time they deserve a straight answer?
+
+What do you do? And has anyone genuinely changed their approach on this, rather than just thinking about it like I am?</pre>
+    <div class="pf"><b>No link</b>You asked for discussion on exactly this in the transcript.</div>
+  </div>
+
+  <div class="post coach">
+    <div class="ph"><div class="t"><span class="ix">C09 &middot; Coaching Brain</span>
       <h3>Game plan, or teaching them to play?</h3></div>
       <button class="copybtn" type="button">Copy</button></div>
     <pre class="copy">This is the question sitting underneath most of my coaching decisions.
@@ -404,12 +675,12 @@ So what I am chasing is players who name what they saw before they name what the
 It is slower. It looks worse for longer. And in a six game season that is a real cost, not a theoretical one.
 
 Where do you sit on this? And has anyone found the balance inside a short campaign, because that is where I keep coming unstuck.</pre>
-    <div class="pf"><b>Link</b>Position Blueprint or the position guides, as "this is my attempt at
-    writing down the problem each position is solving."</div>
+    <div class="pf"><b>Link</b>Position guides, as your attempt at writing down the problem each
+    position solves.</div>
   </div>
 
-  <div class="post">
-    <div class="ph"><div class="t"><span class="ix">10 &middot; from Fat Chats 2</span>
+  <div class="post coach">
+    <div class="ph"><div class="t"><span class="ix">C10 &middot; Fat Chats 2</span>
       <h3>Lego blocks</h3></div>
       <button class="copybtn" type="button">Copy</button></div>
     <pre class="copy">How I have been building this season, for whatever it is worth.
@@ -429,92 +700,101 @@ And I do not always do it. Nobody always does it. Most of the time we just go ri
 So the reflection I keep making myself do. Am I giving them all the pieces of the puzzle, or just one piece really well?
 
 What are your five blocks this season?</pre>
-    <div class="pf"><b>Link</b>The session planner, as where the five blocks live across a season.</div>
+    <div class="pf"><b>Link</b>Session planner, as where the five blocks live across a season.</div>
   </div>
 </section>
 
 <section>
-  <span class="num">The links</span>
-  <h2>Which post carries which project</h2>
-  <p class="lead">Four of the ten. The other six sell nothing, which is what earns these four a
-  hearing.</p>
+  <span class="num">Running it</span>
+  <h2>Three build posts to one coaching post</h2>
+  <p class="lead">Twenty weeks if you post weekly. The order matters more than the cadence: the
+  opener has to be B01, and the offer cannot come before the failures.</p>
   <div class="tw">
     <table>
-      <thead><tr><th>Post</th><th>Project</th><th>How to word it</th></tr></thead>
+      <thead><tr><th>Wk</th><th>Post</th><th>Job</th></tr></thead>
       <tbody>
-        <tr><td class="n">02</td><td>Drill library</td><td>"Wrote a few hundred of these up if you want somewhere to start."</td></tr>
-        <tr><td class="n">06</td><td>Film Room</td><td>"Built this because I kept losing them on delivery."</td></tr>
-        <tr><td class="n">08</td><td>Small sided games</td><td>"These are the ones I use for the competitive blocks."</td></tr>
-        <tr><td class="n">10</td><td>Session planner</td><td>"This is where the five blocks live across a season."</td></tr>
+        <tr><td class="n">1</td><td>B01 Why I do not talk about my coaching</td><td>Sets the premise. Kills the imposter problem by naming it</td></tr>
+        <tr><td class="n">2</td><td>B02 Where a coaching week actually goes</td><td>The problem. Starts the build queue</td></tr>
+        <tr><td class="n">3</td><td>B05 Things I built that nobody used</td><td>Buys the trust early</td></tr>
+        <tr><td class="n">4</td><td>C02 They told me the answer and then did nothing</td><td>First coaching one. Pure story</td></tr>
+        <tr><td class="n">5</td><td>B03 Plan it once</td><td>First real build idea</td></tr>
+        <tr><td class="n">6</td><td>B04 My gym groups were unfair</td><td>A mistake with a fix</td></tr>
+        <tr><td class="n">7</td><td>B06 The drill builder taught me</td><td>The bridge post. Coaching insight earned by building</td></tr>
+        <tr><td class="n">8</td><td>C07 If the drill looks good</td><td>Follows B06 deliberately</td></tr>
+        <tr><td class="n">9</td><td>B09 More coaches get better</td><td>The thesis, once they know you</td></tr>
+        <tr><td class="n">10</td><td>B10 Tell me what to build</td><td>Run monthly from here</td></tr>
+        <tr><td class="n">11+</td><td>B07, B08, C01, C03&ndash;C06, C08&ndash;C10</td><td>Same ratio, plus whatever B10 brings in</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="box wn">
-    <div class="h">Before you post a link, check it opens</div>
-    <p>Every artifact in your library is <strong>private</strong> right now, including Coaching Brain,
-    Film Room, the planners and the position guides. A private link does nothing for anyone who taps
-    it. Each page's Share menu is where you change that, and it has to be done per page. Worth doing
-    the four above before post 02 goes out, and worth deciding whether Coaching Brain should ever be
-    public, since it holds your unfinished thinking rather than a finished product.</p>
-  </div>
   <div class="box gd">
-    <div class="h">The cadence that suits this</div>
-    <p>One a week, and reply to every comment properly. The replies are the audience, not the posts.
-    A coach who gets a real answer from you comes back for the next one, and that is the whole
-    mechanism. Run the ten over ten weeks, then the bank below.</p>
+    <div class="h">The replies are the audience, not the posts</div>
+    <p>Answer every comment properly, especially on B02 and B10. A coach who gets a real answer comes
+    back for the next one, and that is the entire mechanism. It also means you never run out of
+    subjects, because each reply is either a post or a build.</p>
+  </div>
+  <div class="box wn">
+    <div class="h">Before any link goes out, check it opens</div>
+    <p>Every artifact in your library is <strong>private</strong> right now, Coaching Brain, Film Room,
+    the planners and the position guides included. A private link does nothing for whoever taps it,
+    and it is per page from each one's Share menu. Sort the four in track A before week 3. And decide
+    deliberately whether Coaching Brain is ever public: it holds your unfinished thinking, which is
+    the raw material for these posts rather than something to hand over.</p>
   </div>
 </section>
 
 <section>
   <span class="num">Idea bank</span>
-  <h2>Already in your notes, not yet written</h2>
-  <p class="lead">Straight out of Coaching Brain. These are your words, so they need drafting rather
-  than researching.</p>
+  <h2>Where the next twenty come from</h2>
+  <p class="lead">Build posts first, since that is the spine now. Everything here is already yours.</p>
   <div class="bank">
     <div class="bs">
-      <h3>Notes in the inbox</h3>
+      <h3>Builds you have not written up</h3>
       <ul>
-        <li>How can we train communication and energy?<span>Nobody posts about this and every coach has the problem</span></li>
-        <li>What does training with purpose actually look like?<span>Pairs with the drill post</span></li>
-        <li>We need to love the ball and crave the ball.<span>Short, and very you</span></li>
-        <li>What are the unspoken parts of rugby league?<span>Could run as a series on its own</span></li>
-        <li>What should players know by the time they leave the academy?<span>Invites other coaches to list theirs</span></li>
+        <li>Conditioning Generator<span>What you stopped prescribing, and why</span></li>
+        <li>Player report PDFs<span>The weekend that became a tap</span></li>
+        <li>Clip Farm and Scout Room<span>Why clips should not live in a camera roll</span></li>
+        <li>Coaching Brain itself<span>Capture fast, process later. The most interesting build you have</span></li>
+        <li>The staff task sheet<span>Not built yet. Post the problem before you build it</span></li>
       </ul>
     </div>
     <div class="bs">
-      <h3>Open questions</h3>
+      <h3>Build-process posts</h3>
       <ul>
-        <li>How do we identify what a player actually needs?<span>Your line: most development time goes on what is easy to coach</span></li>
-        <li>What should a Year 7 to 12 progression look like?<span>Without one we re-teach every year and assume the rest</span></li>
-        <li>How do we create genuine connection between players?<span>The build half of post 07</span></li>
-        <li>How do we teach game understanding?<span>Seeing the game often and being asked what they saw</span></li>
+        <li>The test every idea has to pass now<span>Does it remove a job I already do, or need someone else to change</span></li>
+        <li>Why I build single files instead of apps<span>Honest, specific, and other builders will argue</span></li>
+        <li>What I would build if I had a budget<span>Invites coaches to tell you what they would pay for</span></li>
+        <li>The feature I keep nearly building and stopping<span>Shows judgement rather than output</span></li>
       </ul>
     </div>
     <div class="bs">
-      <h3>From the principle and the experiment</h3>
+      <h3>Coaching notes, still unwritten</h3>
       <ul>
-        <li>Teach the game, not just the playbook<span>Write up the exceptions too, early season needs rules first</span></li>
-        <li>Competition Every Session, three weeks in<span>Post the result, including if it did not work</span></li>
-        <li>Where I overcoached this week<span>A recurring one. Coach reflection is your strongest register</span></li>
+        <li>How can we train communication and energy?<span>Every coach has this problem, nobody posts it</span></li>
+        <li>What are the unspoken parts of rugby league?<span>Could run as a series</span></li>
+        <li>What should players know by the time they leave the academy?<span>Invites coaches to list theirs</span></li>
+        <li>We need to love the ball and crave the ball<span>Short and very you</span></li>
       </ul>
     </div>
     <div class="bs">
-      <h3>Ones you have not written down yet</h3>
+      <h3>Recurring slots</h3>
       <ul>
-        <li>What the players taught me this season<span>Reverse the direction, it always lands</span></li>
-        <li>The thing I am changing my mind about<span>Make it a regular slot</span></li>
-        <li>A coach's reply, answered in full as its own post<span>Cheapest and best content you will get</span></li>
+        <li>Tell me what to build<span>Monthly. B10</span></li>
+        <li>Shipped this month<span>Short, three lines, no commentary</span></li>
+        <li>The thing I am changing my mind about<span>Your strongest register</span></li>
+        <li>A coach's reply, answered as its own post<span>Cheapest and best content you will get</span></li>
       </ul>
     </div>
   </div>
 </section>
 
 <footer>
-  Drafted from Coaching Brain (your notes, open questions, the Teach the game principle, the
-  Competition Every Session experiment) and the two Fat Chats transcripts in its Voice and
-  Transcripts folder. Quotes in the voice section are yours, lifted from those transcripts.
-  The book lines in posts 01 and 02 are paraphrases of what you said on the recording, so check them
-  against Range before you publish them as quotes.
+  Drafted from Coaching Brain (inbox notes, open questions, the Teach the game principle, the
+  Competition Every Session experiment, the Position Video Library project) and the two Fat Chats
+  transcripts in its Voice and Transcripts folder. The gym groups and planner details come from the
+  Keebra build in this repo. Book lines in C01 and C07 are paraphrases of what you said on the
+  recording, so check them against Range before publishing them as quotes. Track A's failures in B05
+  are the ones you have mentioned building and dropping; swap in the real list if it differs.
 </footer>
 </div>
 
