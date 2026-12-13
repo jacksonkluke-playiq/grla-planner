@@ -1,0 +1,506 @@
+<title>Halves Blueprint DM Flow</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: build sheet. Config in mono blocks, DM copy rendered as real message bubbles. */
+:root{
+  color-scheme:light;
+  --paper:#F7F7F5; --surface:#FFFFFF; --surface-2:#EDEDEA; --rail:#E3E3DF;
+  --ink:#17191B; --ink-2:#555A5F; --ink-3:#878C92;
+  --line:#E0E0DB; --line-2:#CBCBC4;
+  --cy:#14728C; --cy-soft:#E2F0F4; --cy-line:#B4D7E0;
+  --pk:#B23A72; --pk-soft:#FBE9F1;
+  --ok:#2F6A4A; --ok-soft:#E5EFE9;
+  --wn:#8A5A12; --wn-soft:#F6EEDC;
+  --bub:#14728C; --bub-ink:#FFFFFF;
+  --shadow:0 1px 2px rgba(20,20,20,.04),0 8px 22px -12px rgba(20,20,20,.14);
+  --sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --paper:#101214; --surface:#191C1F; --surface-2:#212529; --rail:#2A2F34;
+  --ink:#ECEEF0; --ink-2:#AEB4BA; --ink-3:#848A90;
+  --line:#2A2E33; --line-2:#3A3F45;
+  --cy:#5CC3DE; --cy-soft:#122A31; --cy-line:#27505C;
+  --pk:#E97BAC; --pk-soft:#2B1622;
+  --ok:#73B894; --ok-soft:#14241B;
+  --wn:#D7A451; --wn-soft:#2A2113;
+  --bub:#1D7F9B; --bub-ink:#F2FBFD;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 22px -12px rgba(0,0,0,.6);
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#101214; --surface:#191C1F; --surface-2:#212529; --rail:#2A2F34;
+  --ink:#ECEEF0; --ink-2:#AEB4BA; --ink-3:#848A90;
+  --line:#2A2E33; --line-2:#3A3F45;
+  --cy:#5CC3DE; --cy-soft:#122A31; --cy-line:#27505C;
+  --pk:#E97BAC; --pk-soft:#2B1622;
+  --ok:#73B894; --ok-soft:#14241B;
+  --wn:#D7A451; --wn-soft:#2A2113;
+  --bub:#1D7F9B; --bub-ink:#F2FBFD;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 22px -12px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.page{max-width:780px;margin:0 auto;padding-block:0 72px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.018em;text-wrap:balance}
+h1{font-size:clamp(1.85rem,4.8vw,2.6rem);line-height:1.06}
+h2{font-size:clamp(1.25rem,2.7vw,1.6rem);line-height:1.2}
+h3{font-size:1.05rem;font-weight:600}
+h4{font-size:.95rem;font-weight:600}
+p{margin:0 0 14px}
+a{color:var(--cy)}
+.kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--cy);display:block;margin-bottom:12px}
+.mono{font-family:var(--mono)}
+
+header{padding:50px 0 26px;border-bottom:2px solid var(--ink)}
+.sub{font-size:1.05rem;color:var(--ink-2);margin-top:13px;max-width:60ch}
+.meta{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:18px;
+  display:flex;flex-wrap:wrap;gap:6px 16px}
+
+section{padding:32px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.num{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;color:var(--ink-3);
+  display:block;margin-bottom:8px}
+.lead{font-size:1.03rem;color:var(--ink);font-weight:500;margin-bottom:15px;max-width:58ch}
+
+.box{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--cy);
+  border-radius:9px;padding:15px 17px;margin:17px 0;box-shadow:var(--shadow)}
+.box p:last-child{margin-bottom:0}
+.box .h{font-weight:700;font-size:.98rem;margin-bottom:5px}
+.box.wn{border-left-color:var(--wn);background:var(--wn-soft)}
+.box.pk{border-left-color:var(--pk)}
+.box.ok{border-left-color:var(--ok)}
+
+/* flow rail */
+.flow{display:flex;flex-direction:column;gap:0;margin:18px 0}
+.fstep{display:grid;grid-template-columns:34px 1fr;gap:13px;align-items:start;position:relative;
+  padding-bottom:16px}
+.fstep:not(:last-child)::before{content:"";position:absolute;left:16px;top:28px;bottom:0;
+  width:2px;background:var(--rail)}
+.fdot{width:34px;height:34px;border-radius:50%;background:var(--cy-soft);border:1px solid var(--cy-line);
+  color:var(--cy);font-family:var(--mono);font-size:12px;font-weight:500;
+  display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.fbody h4{margin-bottom:2px}
+.fbody p{margin:0;font-size:.94rem;color:var(--ink-2)}
+
+/* chat bubbles */
+.chat{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;
+  padding:15px;margin:0 0 18px}
+.chat-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline;justify-content:space-between;
+  margin-bottom:12px}
+.chat-head .t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.chat-head .ix{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--cy)}
+.chat-head h3{font-size:1rem}
+.copybtn{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+  padding:7px 12px;border:1px solid var(--line-2);border-radius:7px;background:var(--surface);
+  color:var(--ink-2);cursor:pointer;white-space:nowrap;min-height:34px}
+.copybtn:hover{border-color:var(--cy);color:var(--cy)}
+.copybtn:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.copybtn.done{border-color:var(--ok);color:var(--ok)}
+pre.bubble{margin:0;background:var(--bub);color:var(--bub-ink);border-radius:14px 14px 14px 4px;
+  padding:13px 15px;font-family:var(--sans);font-size:.97rem;line-height:1.5;
+  white-space:pre-wrap;overflow-wrap:break-word;max-width:94%;min-width:0}
+.btnrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.qbtn{border:1px solid var(--cy-line);background:var(--cy-soft);color:var(--cy);
+  border-radius:999px;padding:6px 13px;font-size:.87rem;font-weight:500}
+.chat-note{margin-top:11px;padding-top:10px;border-top:1px solid var(--line);
+  font-size:.86rem;color:var(--ink-2)}
+.chat-note b{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);display:block;margin-bottom:3px}
+
+.cfg{background:var(--surface);border:1px solid var(--line);border-radius:9px;overflow:hidden;margin:16px 0}
+.cfg .r{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:0;
+  border-bottom:1px solid var(--line)}
+.cfg .r:last-child{border-bottom:0}
+.cfg .k{padding:10px 14px;background:var(--surface-2);font-family:var(--mono);font-size:.76rem;
+  letter-spacing:.04em;color:var(--ink-2);min-width:0;word-break:break-word}
+.cfg .v{padding:10px 14px;font-size:.92rem;min-width:0;word-break:break-word}
+.cfg .v code{font-family:var(--mono);font-size:.85em;background:var(--surface-2);
+  padding:1px 5px;border-radius:4px}
+@media (max-width:560px){.cfg .r{grid-template-columns:1fr}.cfg .k{border-bottom:1px solid var(--line)}}
+
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0;
+  border:1px solid var(--line);border-radius:9px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:30rem;font-size:.88rem}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:500;white-space:nowrap;background:var(--surface-2)}
+tr:last-child td{border-bottom:none}
+td code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);padding:1px 5px;border-radius:4px}
+
+ul.clean{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:8px}
+ul.clean li{font-size:.95rem}
+ol.steps{margin:0;padding-left:1.25rem;display:flex;flex-direction:column;gap:9px}
+ol.steps li{font-size:.95rem}
+ol.steps li::marker{font-family:var(--mono);font-size:.82rem;color:var(--cy)}
+
+footer{padding-top:26px;color:var(--ink-3);font-size:.84rem}
+@media (max-width:620px){
+  .page{padding-block:0 52px}
+  pre.bubble{max-width:100%;font-size:.95rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="page">
+<header>
+  <span class="kicker">ManyChat &middot; Instagram comment to DM</span>
+  <h1>Halves Blueprint DM flow</h1>
+  <p class="sub">Every trigger, message, button, tag and field, written out ready to build. Your own
+  account data says this mechanic is the best one you have: "Comment DASH" pulled 364 comments and
+  74 follows off only 8,348 reach, the highest follow rate on the account.</p>
+  <div class="meta">
+    <span>9 messages</span><span>3 branches</span><span>5 tags</span><span>13 Dec 2026</span>
+  </div>
+</header>
+
+<section>
+  <span class="num">Read first</span>
+  <h2>The product this delivers is not built yet</h2>
+  <div class="box wn">
+    <div class="h">Halves Blueprint exists as an outline, not as modules</div>
+    <p>In Coaching Brain, <strong>Middle Blueprint</strong> has six written modules of roughly 4,200
+    characters each, every one with a target, four non-negotiables, the language you coach in, and
+    the Film Room clips behind it. Week 1 opens on front space and the back fence.</p>
+    <p><strong>Halves has none of that.</strong> What exists is the six-week curriculum outline (week
+    title, one core question, five teaching points each) and the two-page Ultimate Guide to Halves.
+    Good material, but roughly a tenth of what a Middle Blueprint module is.</p>
+    <p>An automation that promises "the Halves Blueprint" and delivers an outline is the one thing
+    that will cost you with this audience.</p>
+  </div>
+  <p>Two honest ways through, and the flow below is written for the first:</p>
+  <ol class="steps">
+    <li><strong>Ship what exists, name it accurately.</strong> The Ultimate Guide to Halves plus the
+    six-week outline is a genuinely useful free thing. Call it the <em>Halves Blueprint &mdash; the
+    six weeks</em>, deliver it today, and offer the full modules as the thing people join the list
+    for. Nothing is overclaimed and the automation can go live this week.</li>
+    <li><strong>Write the six Halves modules first</strong> to match Middle Blueprint, then run the
+    same flow against the real product. That is six pieces of writing at Middle Blueprint depth, so
+    it is weeks not days.</li>
+  </ol>
+  <div class="box pk">
+    <div class="h">Also still blocking: the link</div>
+    <p>Every artifact in your library is private, so a link dropped into a DM opens nothing for the
+    person who receives it. Whatever you deliver has to be public before the first comment lands.
+    Each page's Share menu, one at a time.</p>
+  </div>
+</section>
+
+<section>
+  <span class="num">Shape</span>
+  <h2>How the flow runs</h2>
+  <div class="flow">
+    <div class="fstep"><div class="fdot">01</div><div class="fbody">
+      <h4>Someone comments HALVES on the post</h4>
+      <p>Instagram Comments growth tool, watching one specific post.</p></div></div>
+    <div class="fstep"><div class="fdot">02</div><div class="fbody">
+      <h4>Public reply in the comments</h4>
+      <p>Rotated so it does not read as a bot, and it keeps the comment count climbing.</p></div></div>
+    <div class="fstep"><div class="fdot">03</div><div class="fbody">
+      <h4>DM lands with the link, immediately</h4>
+      <p>Delivered first, no hoops. The qualifying question comes after they already have it.</p></div></div>
+    <div class="fstep"><div class="fdot">04</div><div class="fbody">
+      <h4>They tap coach, player or parent</h4>
+      <p>Tags them, and the tap is what opens the messaging window properly.</p></div></div>
+    <div class="fstep"><div class="fdot">05</div><div class="fbody">
+      <h4>Branch-specific reply asks for an email</h4>
+      <p>The list is the only part of this you own. Instagram can change its mind.</p></div></div>
+    <div class="fstep"><div class="fdot">06</div><div class="fbody">
+      <h4>Question back to them</h4>
+      <p>"What are you working on with your halves?" Answers are your build queue and your next posts.</p></div></div>
+    <div class="fstep"><div class="fdot">07</div><div class="fbody">
+      <h4>Day 4, unprompted value, no ask</h4>
+      <p>One more useful thing. This is what separates a list from a download.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <span class="num">Step 1</span>
+  <h2>Trigger setup</h2>
+  <div class="cfg">
+    <div class="r"><div class="k">growth_tool</div><div class="v">Instagram &rarr; Comments</div></div>
+    <div class="r"><div class="k">applies_to</div><div class="v">One specific post (the Halves post). Not "all posts" &mdash; a keyword this common will fire on unrelated comments.</div></div>
+    <div class="r"><div class="k">keywords</div><div class="v"><code>HALVES</code> <code>HALFS</code> <code>HALVS</code> <code>HALVES PLEASE</code> <code>HALVES PLS</code> <code>BLUEPRINT</code></div></div>
+    <div class="r"><div class="k">match</div><div class="v">Contains, not exact. People write "halves please mate" and an exact match drops them.</div></div>
+    <div class="r"><div class="k">case</div><div class="v">Insensitive</div></div>
+    <div class="r"><div class="k">reply_in_comments</div><div class="v">On, randomised from the four below</div></div>
+    <div class="r"><div class="k">send_dm</div><div class="v">On</div></div>
+    <div class="r"><div class="k">per_user</div><div class="v">Trigger once per user per post, so a thread of replies does not re-send</div></div>
+    <div class="r"><div class="k">already_subscribed</div><div class="v">Still send. Existing contacts asked too.</div></div>
+  </div>
+
+  <div class="chat">
+    <div class="chat-head"><div class="t"><span class="ix">Public comment replies &middot; rotate</span>
+      <h3>Four variants</h3></div>
+      <button class="copybtn" type="button">Copy</button></div>
+    <pre class="bubble">Sent it through 👍
+
+On its way 👍
+
+Just DM'd it to you
+
+Check your DMs mate 👍</pre>
+    <div class="chat-note"><b>Why rotate</b>Four identical replies in a row under one post is the
+    clearest bot tell there is. ManyChat will cycle these for you.</div>
+  </div>
+</section>
+
+<section>
+  <span class="num">Step 2</span>
+  <h2>The messages</h2>
+  <p class="lead">Written in your voice, not sales voice. Each one is under the 1,000 character
+  Instagram limit.</p>
+
+  <div class="chat">
+    <div class="chat-head"><div class="t"><span class="ix">DM 1 &middot; instant</span>
+      <h3>Deliver, then ask</h3></div>
+      <button class="copybtn" type="button">Copy</button></div>
+    <pre class="bubble">Here you go 👇
+
+[LINK]
+
+That's the six weeks I use with our halves. Engaging the line, playing to space, attacking shape, pass selection, kicking craft, game management. One core question per week rather than a list of drills.
+
+It's yours, no catch.
+
+Quick one so I know what's actually useful to send you next — which one are you?</pre>
+    <div class="btnrow">
+      <span class="qbtn">I coach halves</span>
+      <span class="qbtn">I'm a half</span>
+      <span class="qbtn">I'm a parent</span>
+    </div>
+    <div class="chat-note"><b>Why deliver first</b>Holding the thing hostage behind a reply is the
+    move that annoys people, and it is not how you write. Giving it immediately also means the
+    button tap is voluntary, which makes the segment data honest.</div>
+  </div>
+
+  <div class="chat">
+    <div class="chat-head"><div class="t"><span class="ix">DM 2a &middot; button: I coach halves</span>
+      <h3>Coach branch</h3></div>
+      <button class="copybtn" type="button">Copy</button></div>
+    <pre class="bubble">Good one. Most coaches who grab this have one half with the skills and not the control yet, which is pretty much why I wrote it.
+
+The outline gives you the six questions. I'm writing the modules out properly now — the target, the four non-negotiables, the cues I actually use on the grass, same as the middles ones.
+
+Want them as they land? Drop your email and I'll send them through.
+
+I post about once a fortnight and that's it.</pre>
+    <div class="chat-note"><b>Tags</b><code>role-coach</code> &middot; sets the expectation that the
+    modules are coming rather than claiming they exist.</div>
+  </div>
+
+  <div class="chat">
+    <div class="chat-head"><div class="t"><span class="ix">DM 2b &middot; button: I'm a half</span>
+      <h3>Player branch</h3></div>
+      <button class="copybtn" type="button">Copy</button></div>
+    <pre class="bubble">Good on you for chasing it.
+
+If you only read one week, read Week 1. Engaging the line. Being a genuine threat before you pass is the thing that changes a young half quickest, and most never get told it directly.
+
+Two things that'll help more than anything I send you:
+
+Show your coach the six weeks. It works better when you're both on the same page.
+
+And watch halves play. Properly, not highlights. Full sets.
+
+Want the Week 1 module when it's written? Drop your email.</pre>
+    <div class="chat-note"><b>Tags</b><code>role-player</code> &middot; Only ~4% of your following is
+    pathway age, so this branch stays small. No selection talk, per your own guardrails.</div>
+  </div>
+
+  <div class="chat">
+    <div class="chat-head"><div class="t"><span class="ix">DM 2c &middot; button: I'm a parent</span>
+      <h3>Parent branch</h3></div>
+      <button class="copybtn" type="button">Copy</button></div>
+    <pre class="bubble">Nice one.
+
+Fair warning — it's written for coaches and players, so there's jargon in it that won't mean much from the sideline.
+
+The part worth your time is the Game Day Cues at the end. It'll tell you what your kid is actually trying to do out there, which makes the car ride home a much better conversation.
+
+I'm writing a plain English version for parents. Want it when it's done? Drop your email.</pre>
+    <div class="chat-note"><b>Tags</b><code>role-parent</code> &middot; Only promise the parent version
+    if you intend to write it. If not, cut the last line and just send them off happy.</div>
+  </div>
+
+  <div class="chat">
+    <div class="chat-head"><div class="t"><span class="ix">DM 3 &middot; email captured</span>
+      <h3>Confirm, then ask the real question</h3></div>
+      <button class="copybtn" type="button">Copy</button></div>
+    <pre class="bubble">Got it 👍
+
+One thing before you go, and I'm genuinely asking rather than being polite.
+
+What's the biggest thing you're working on with your halves right now?
+
+Whatever people say here is where most of what I build comes from. Last time it was the parent update, so I built something that writes it off the session plan.</pre>
+    <div class="chat-note"><b>This is the whole point</b>Everything before it is delivery. This is the
+    message that turns a download into a conversation, and the answers are your build queue and your
+    next six posts.</div>
+  </div>
+
+  <div class="chat">
+    <div class="chat-head"><div class="t"><span class="ix">DM 4 &middot; 24h, no email given</span>
+      <h3>One nudge, then stop</h3></div>
+      <button class="copybtn" type="button">Copy</button></div>
+    <pre class="bubble">All good either way — the six weeks are yours regardless.
+
+If anything in there didn't make sense, tell me. Wording I've been staring at for months is usually the stuff that reads badly to everyone else, and you'd be doing me a favour.</pre>
+    <div class="chat-note"><b>Tags</b><code>no-email</code> &middot; One nudge only. A second one on
+    an audience of coaches costs more than it earns.</div>
+  </div>
+
+  <div class="chat">
+    <div class="chat-head"><div class="t"><span class="ix">DM 5 &middot; day 4, email list only</span>
+      <h3>Value, no ask</h3></div>
+      <button class="copybtn" type="button">Copy</button></div>
+    <pre class="bubble">Not after anything, just thought you'd want this one.
+
+Week 5 is Kicking Craft and it's what coaches ask me about most.
+
+The short version: match the kick to field position, not to the tackle count. Most juniors kick on the 5th because it's the 5th, not because the situation asked for a kick. Changing that one habit does more than any new kick in the bag.
+
+Full module when it's written. Nothing to do here.</pre>
+    <div class="chat-note"><b>Window warning</b>Day 4 is outside Instagram's standard 24-hour
+    messaging window. It needs the Human Agent tag, or it will not send. See below.</div>
+  </div>
+</section>
+
+<section>
+  <span class="num">Step 3</span>
+  <h2>Tags and fields</h2>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Name</th><th>Type</th><th>Set when</th><th>Used for</th></tr></thead>
+      <tbody>
+        <tr><td><code>bp-halves</code></td><td>Tag</td><td>Trigger fires</td><td>Everyone who asked. Your base audience for this product</td></tr>
+        <tr><td><code>src-ig-comment</code></td><td>Tag</td><td>Trigger fires</td><td>Tells you which growth tool brought them, once you run more than one</td></tr>
+        <tr><td><code>role-coach</code> / <code>role-player</code> / <code>role-parent</code></td><td>Tag</td><td>Button tap</td><td>The split. Expect it to look like your follower data: mostly adults</td></tr>
+        <tr><td><code>email-captured</code></td><td>Tag</td><td>Email saved</td><td>The only group you can reach if Instagram changes the rules</td></tr>
+        <tr><td><code>no-email</code></td><td>Tag</td><td>24h, no email</td><td>Suppress from further sequences</td></tr>
+        <tr><td><code>email</code></td><td>Field</td><td>DM 2a/b/c</td><td>Use ManyChat's email field so validation is handled</td></tr>
+        <tr><td><code>working_on</code></td><td>Field</td><td>DM 3 reply</td><td>Free text. Read this weekly. It is the most valuable thing the flow produces</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <span class="num">Step 4</span>
+  <h2>Rules that will bite you</h2>
+  <ul class="clean">
+    <li><strong>The 24-hour window.</strong> Instagram lets you message someone for 24 hours after
+    their last interaction. DM 1 to 4 sit inside it. <strong>DM 5 on day 4 does not</strong> and will
+    silently fail unless it is sent under the Human Agent tag, which extends the window to 7 days.
+    Set it on that message in ManyChat. Platform rules move, so check the current limit in ManyChat's
+    own warning on the node rather than trusting this page.</li>
+    <li><strong>Email goes in the email field.</strong> Not a text field. ManyChat validates the
+    format and you avoid a list full of "yeah ok".</li>
+    <li><strong>One primary call to action per post</strong>, which is your own rule from the
+    Instagram plan. The post that feeds this asks for the comment and nothing else.</li>
+    <li><strong>Keep the guardrails.</strong> No selection guarantees, no predictions about an
+    individual player, cohort numbers only. Nothing in the copy above names or rates anyone.</li>
+    <li><strong>Run it roughly monthly, not weekly.</strong> Your own read on the comment-to-get
+    mechanic: it works because it is not constant.</li>
+  </ul>
+</section>
+
+<section>
+  <span class="num">Step 5</span>
+  <h2>The post that feeds it</h2>
+  <p class="lead">The automation does nothing without a post worth commenting on. This one is built
+  from the Week 1 core question.</p>
+  <div class="chat">
+    <div class="chat-head"><div class="t"><span class="ix">Instagram caption</span>
+      <h3>Feeder post</h3></div>
+      <button class="copybtn" type="button">Copy</button></div>
+    <pre class="bubble">Most young halves pass too early.
+
+Not because they can't pass. Because nobody told them the pass only works if the defence believed you were going to run.
+
+That's the whole of week one. Engaging the line. Take it square, hold the inside defenders, threaten with run and pass, and release at the right moment — not before.
+
+If the bloke inside you doesn't have to make a decision, you haven't engaged anyone. You've just moved the ball sideways.
+
+I've written out the six weeks I use with our halves:
+
+1. Engaging the line
+2. Playing to space
+3. Attacking shape
+4. Pass selection
+5. Kicking craft
+6. Game management
+
+One core question each week instead of a list of drills.
+
+Comment HALVES and I'll send it over.</pre>
+    <div class="chat-note"><b>Why this one</b>It opens on a claim coaches will argue with, which is
+    what gets comments, and the argument is the same thing the product teaches. Your highest-reach
+    posts all put a question in the first two seconds.</div>
+  </div>
+</section>
+
+<section>
+  <span class="num">Build order</span>
+  <h2>What to do, in order</h2>
+  <ol class="steps">
+    <li><strong>Decide the scope</strong> — ship the outline accurately named, or write the six
+    modules first. Nothing else starts until this is settled.</li>
+    <li><strong>Make the delivery page public</strong> from its Share menu, and open the link in a
+    private window to confirm it loads for someone who is not you.</li>
+    <li>Build the growth tool with the trigger config above, pointed at the post once it is up.</li>
+    <li>Build DM 1 with the three buttons, then the three branches, then DM 3.</li>
+    <li>Add the tags and the two custom fields.</li>
+    <li>Set the Human Agent tag on DM 5 and nowhere else.</li>
+    <li><strong>Test it on your own account first.</strong> Comment the keyword from a second
+    account, walk every branch, and check the link opens on a phone, not just desktop.</li>
+    <li>Post, then stay in the DMs for the first hour. Early replies from a human are what make the
+    rest of it work.</li>
+  </ol>
+  <div class="box ok">
+    <div class="h">What to judge it on</div>
+    <p>Not comment count. Count how many people answer the question in DM 3 with something real.
+    That number is the size of your actual coach audience, and it is the only one here worth
+    tracking.</p>
+  </div>
+</section>
+
+<footer>
+  Content drawn from Coaching Brain: the Halves section of the PlayIQ Blueprint Position Curriculum
+  (six weeks, core questions and teaching points), The Ultimate Guide to Halves, and Middle Blueprint
+  Week 1 for comparison of what a finished module contains. Reach and follow figures are from your
+  PlayIQ Instagram Plan. ManyChat and Instagram messaging-window behaviour should be confirmed in
+  ManyChat itself before you rely on it, since platform limits change and this page was written on
+  13 December 2026.
+</footer>
+</div>
+
+<script>
+document.querySelectorAll('.copybtn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var card = btn.closest('.chat');
+    var pre = card && card.querySelector('pre.bubble');
+    if(!pre) return;
+    var done = function(){
+      btn.textContent='Copied'; btn.classList.add('done');
+      setTimeout(function(){ btn.textContent='Copy'; btn.classList.remove('done'); },1800);
+    };
+    try{ navigator.clipboard.writeText(pre.textContent).then(done,function(){ sel(pre,btn); }); }
+    catch(e){ sel(pre,btn); }
+  });
+});
+function sel(pre,btn){
+  try{
+    var r=document.createRange(); r.selectNodeContents(pre);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    btn.textContent='Selected';
+    setTimeout(function(){ btn.textContent='Copy'; },1800);
+  }catch(e){}
+}
+</script>
